@@ -289,6 +289,75 @@ body {
     font-size: 1.1rem;
 }
 
+/* === Уведомления (приветствие / выход) === */
+.msg-welcome,
+.msg-logout {
+    display: inline-block;
+    float: right;
+    clear: both;          
+    max-width: 300px;     
+    padding: 8px 16px;
+    border-radius: 8px;
+    margin: 0 0 12px 12px;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: opacity 0.3s ease;
+    overflow: hidden;
+    white-space: nowrap; /* текст в одну строку */
+    text-overflow: ellipsis; /* если слишком длинное, обрезаем с многоточием */
+}
+
+.msg-welcome {
+    background: #d4edda;
+    color: #155724;
+    border-left: 4px solid #28a745;
+}
+
+.msg-logout {
+    background: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid #dc3545;
+}
+
+.profile-card {
+    background: var(--bg-secondary);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-top: 16px;
+    border: 1px solid var(--border-color);
+    max-width: 500px;
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.profile-field {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.profile-field:last-child {
+    border-bottom: none; /* убираем линию у последнего поля */
+}
+
+.profile-field span:first-child {
+    color: var(--text-secondary);
+}
+
+.profile-field span:last-child {
+    font-weight: 500;
+}
+
+/* Кнопка выхода (переопределяем цвет фона) */
+.btn-logout {
+    background-color: #dc3545 !important; /* или через отдельный класс */
+    padding: 10px 32px;
+}
+
+.btn-logout:hover {
+    background-color: #c82333 !important;
+}
+
 /* Анимация */
 @keyframes fadeIn {
     from { opacity: 0; transform: scale(0.96); }
