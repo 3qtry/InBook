@@ -1,11 +1,11 @@
-/* CSS-переменные для светлой темы (по умолчанию) */
+/* Переменные (светлая / тёмная тема) */
 :root {
     --bg-primary: #ffffff;
     --bg-secondary: #f8f9fa;
     --text-primary: #212529;
     --text-secondary: #495057;
     --border-color: #dee2e6;
-    --accent-color: #0d6efd;      /* синий */
+    --accent-color: #0d6efd;
     --accent-hover: #0b5ed7;
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     --radius: 8px;
@@ -14,7 +14,6 @@
     --transition: 0.2s ease;
 }
 
-/* Тёмная тема */
 [data-theme="dark"] {
     --bg-primary: #1e1e2f;
     --bg-secondary: #2a2a3d;
@@ -24,7 +23,7 @@
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
-/* Общие сбросы и шрифты */
+/* Общие сбросы */
 * {
     margin: 0;
     padding: 0;
@@ -45,7 +44,7 @@ body {
     min-height: 100vh;
 }
 
-/* Шапка */
+/* Шапка (Header) */
 .header {
     display: flex;
     align-items: center;
@@ -60,10 +59,11 @@ body {
     z-index: 10;
 }
 
-.header-left, .header-right {
+.header-left,
+.header-right {
     display: flex;
     align-items: center;
-    gap: 20px; /* расстояние между элементами (в т.ч. между названием и кнопкой вопроса) */
+    gap: 20px;
 }
 
 .site-title {
@@ -114,18 +114,17 @@ body {
     transform: scale(1.02);
 }
 
-/* Основная раскладка */
+/* Боковое меню */
 .main-layout {
     display: flex;
     flex: 1;
 }
 
-/* Боковое меню */
 .sidebar {
     width: var(--sidebar-width);
     background-color: var(--bg-secondary);
     border-right: 1px solid var(--border-color);
-    padding: 30px 0 20px 0;   /* отступ сверху 30px от названия (шапка уже есть) */
+    padding: 30px 0 20px 0;
     transition: background-color var(--transition), border-color var(--transition);
     flex-shrink: 0;
     height: calc(100vh - var(--header-height));
@@ -173,6 +172,9 @@ body {
     padding: 30px 40px;
     background-color: var(--bg-primary);
     transition: background-color var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
 }
 
 .content h1 {
@@ -187,7 +189,120 @@ body {
     max-width: 700px;
 }
 
-/* Модальное окно */
+/* Уведомления (приветствие/выход) (фиксированные поверх контента) */
+.notification-container {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 400px;
+    pointer-events: none;
+}
+
+.msg-welcome,
+.msg-logout,
+.msg-error {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    animation: slideInRight 0.3s ease forwards;
+    pointer-events: auto;
+    max-width: 100%;
+    gap: 12px;
+}
+
+.msg-welcome span,
+.msg-logout span,
+.msg-error span {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Кнопка закрытия */
+.notification-close {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    flex-shrink: 0;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+.notification-close:hover {
+    opacity: 1;
+}
+.notification-close i {
+    display: block;
+}
+
+.msg-welcome.removing,
+.msg-logout.removing,
+.msg-error.removing {
+    animation: slideOutRight 0.3s ease forwards;
+}
+
+.msg-welcome {
+    background: #d4edda;
+    color: #155724;
+    border-left: 4px solid #28a745;
+}
+.msg-logout,
+.msg-error {
+    background: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid #dc3545;
+}
+
+/* Тёмная тема */
+[data-theme="dark"] .msg-welcome {
+    background: #1e3a2a;
+    color: #b7e4c7;
+    border-left-color: #2d6a4f;
+}
+
+[data-theme="dark"] .msg-logout,
+[data-theme="dark"] .msg-error {
+    background: #3a1e1e;
+    color: #f5c6cb;
+    border-left-color: #a71d2a;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+}
+
+/* Модальные окна */
 .modal-overlay {
     display: none;
     position: fixed;
@@ -243,114 +358,195 @@ body {
     margin-bottom: 8px;
 }
 
-/* === Форма входа === */
-.login-form {
+/* Форма входа (пересекающиеся с .field-group) */
+.login-form .field-group {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     gap: 16px;
-    margin-top: 10px;
+    margin-bottom: 14px;
 }
-
-.login-form label {
+.login-form .field-group label {
+    min-width: 130px;
     font-weight: 500;
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    flex-shrink: 0;
 }
-
-.login-form input {
-    padding: 10px 14px;
+.login-form .field-group input {
+    width: 300px;
+    max-width: 100%;
+    padding: 8px 12px;
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
     background-color: var(--bg-primary);
     color: var(--text-primary);
     font-size: 0.95rem;
     transition: border-color var(--transition);
-    width: 100%;
 }
-
-.login-form input:focus {
+.login-form .field-group input:focus {
     outline: none;
     border-color: var(--accent-color);
     box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
 }
-
 .login-form .btn-primary {
     align-self: flex-start;
     padding: 10px 28px;
 }
 
-.login-status {
-    text-align: center;
-    padding: 20px 0;
-}
 
-.login-status p {
-    margin-bottom: 20px;
-    font-size: 1.1rem;
-}
-
-/* === Уведомления (приветствие / выход) === */
-.msg-welcome,
-.msg-logout {
-    display: inline-block;
-    float: right;
-    clear: both;          
-    max-width: 300px;     
-    padding: 8px 16px;
-    border-radius: 8px;
-    margin: 0 0 12px 12px;
-    font-size: 0.95rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    transition: opacity 0.3s ease;
-    overflow: hidden;
-    white-space: nowrap; /* текст в одну строку */
-    text-overflow: ellipsis; /* если слишком длинное, обрезаем с многоточием */
-}
-
-.msg-welcome {
-    background: #d4edda;
-    color: #155724;
-    border-left: 4px solid #28a745;
-}
-
-.msg-logout {
-    background: #f8d7da;
-    color: #721c24;
-    border-left: 4px solid #dc3545;
-}
-
-.profile-card {
-    background: var(--bg-secondary);
-    border-radius: var(--radius);
-    padding: 24px 28px;
-    margin-top: 16px;
-    border: 1px solid var(--border-color);
-    max-width: 500px;
-    transition: background var(--transition), border-color var(--transition);
-}
-
-.profile-field {
+/* Личный кабинет (профиль, меню, редактирование) */
+/* Горизонтальное меню */
+.profile-header {
     display: flex;
     justify-content: space-between;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border-color);
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-.profile-field:last-child {
-    border-bottom: none; /* убираем линию у последнего поля */
+.profile-header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 600;
 }
 
-.profile-field span:first-child {
-    color: var(--text-secondary);
+.profile-menu ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 0;
 }
 
-.profile-field span:last-child {
+.profile-menu-item {
+    padding: 8px 20px;
+    cursor: pointer;
     font-weight: 500;
+    color: var(--text-secondary);
+    border-right: 1px solid var(--border-color);
+    transition: background-color var(--transition), color var(--transition);
+    user-select: none;
+    font-size: 0.95rem;
 }
 
-/* Кнопка выхода (переопределяем цвет фона) */
+.profile-menu-item:last-child {
+    border-right: none;
+}
+
+.profile-menu-item:hover {
+    background-color: rgba(13, 110, 253, 0.08);
+    color: var(--text-primary);
+}
+
+.profile-menu-item.active {
+    background-color: var(--accent-color);
+    color: #fff;
+}
+
+.profile-menu-item.active:hover {
+    background-color: var(--accent-hover);
+}
+
+/* Вкладки внутри ЛК */
+.profile-tab {
+    animation: fadeIn 0.25s ease;
+    padding-top: 8px;
+}
+
+.profile-tab p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* Форма редактирования профиля */
+.profile-edit-form {
+    background: var(--bg-secondary);
+    padding: 24px 28px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    max-width: 600px;
+}
+
+.profile-field-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+.profile-field-group label {
+    min-width: 130px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+.profile-field-value {
+    color: var(--text-primary);
+    font-size: 1rem;
+    padding: 6px 0;
+    margin-left: auto;          /* прижимаем к правому краю */
+    text-align: right;          /* выравнивание текста вправо */
+    min-width: 100px;
+}
+.profile-field-group input {
+    width: 300px;
+    max-width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    transition: border-color var(--transition);
+    margin-left: auto;          /* прижимаем к правому краю */
+}
+.profile-field-group input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+/* Блок с паролями (появляется при редактировании) */
+#passwordEditBlock {
+    border-top: 1px dashed var(--border-color);
+    padding-top: 14px;
+    margin-top: 6px;
+}
+
+#passwordEditBlock .profile-field-group {
+    margin-bottom: 10px;
+}
+
+/* Кнопки действий в профиле */
+.profile-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.profile-actions-left {
+    display: flex;
+    gap: 12px;
+}
+
+.profile-actions-right {
+    display: flex;
+    gap: 12px;
+}
+
+#saveProfileBtn {
+    background-color: #28a745;
+}
+
+#saveProfileBtn:hover {
+    background-color: #218838;
+}
+
 .btn-logout {
-    background-color: #dc3545 !important; /* или через отдельный класс */
+    background-color: #dc3545 !important;
     padding: 10px 32px;
 }
 
@@ -358,22 +554,23 @@ body {
     background-color: #c82333 !important;
 }
 
-/* Анимация */
+/* Анимации */
 @keyframes fadeIn {
-    from { opacity: 0; transform: scale(0.96); }
-    to { opacity: 1; transform: scale(1); }
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
-/* Адаптивность (базовая) */
+/* Адаптивность (Beta - версия) */
 @media (max-width: 768px) {
-    .sidebar {
-        width: 160px;
-        padding: 20px 0;
-    }
-    .content {
-        padding: 20px;
-    }
-    .header-left, .header-right {
+    /* Шапка и кнопки */
+    .header-left,
+    .header-right {
         gap: 16px;
     }
     .site-title {
@@ -382,5 +579,39 @@ body {
     .btn-primary {
         padding: 6px 12px;
         font-size: 0.8rem;
+    }
+
+    /* Боковое меню */
+    .sidebar {
+        width: 160px;
+        padding: 20px 0;
+    }
+
+    /* Контент */
+    .content {
+        padding: 20px;
+    }
+
+    /* Поля ввода (вертикальная раскладка) */
+    .field-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .field-group label {
+        min-width: auto;
+    }
+    .field-group input {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Кнопки профиля */
+    .profile-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .profile-actions-left,
+    .profile-actions-right {
+        justify-content: center;
     }
 }
