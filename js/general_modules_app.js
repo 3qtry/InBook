@@ -1,20 +1,9 @@
 // general_modules_app.js
 (function() {
-    // Данные для вкладок (основное меню)
-    const tabContent = {
-        home: '<h1>Главная</h1><p>Добро пожаловать на главную страницу.</p>',
-        textbook: '<h1>Учебник</h1><p>Здесь будут материалы учебника.</p>',
-        practice: '<h1>Практика</h1><p>Интерактивные упражнения и задачи.</p>',
-        tests: '<h1>Тесты</h1><p>Проверьте свои знания.</p>',
-        collections: '<h1>Подборки</h1><p>Подборки материалов по темам.</p>',
-        articles: '<h1>Статьи</h1><p>Полезные статьи и обзоры.</p>'
-    };
-
-    // Глобальная функция переключения вкладок (в app.js и profile.js) (!) для profile_menu.js своя функция переключения
+    // Глобальная функция переключения вкладок
     window.switchTab = function(tabId) {
         const menuItems = document.querySelectorAll('.menu-item');
         const contentArea = document.getElementById('contentArea');
-
         if (!contentArea) return;
 
         // Убираем активный класс у всех пунктов меню
@@ -24,12 +13,33 @@
         const activeItem = Array.from(menuItems).find(item => item.dataset.tab === tabId);
         if (activeItem) activeItem.classList.add('active');
 
-        // Меняем содержимое контентной области
-        if (tabContent[tabId]) {
-            contentArea.innerHTML = tabContent[tabId];
-        } else {
-            contentArea.innerHTML = '<h1>Страница не найдена</h1><p>Извините, такой вкладки нет.</p>';
+        // Для вкладки "Учебник" загружаем карточку из внешнего файла
+        if (tabId === 'textbook') {
+            fetch('forms/mini_card_form.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Не удалось загрузить карточку');
+                    return response.text();
+                })
+                .then(html => {
+                    contentArea.innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Ошибка загрузки mini_card_form.html:', error);
+                    contentArea.innerHTML = '<h1>Учебник</h1><p>Не удалось загрузить материалы.</p>';
+                });
+            return; // прерываем выполнение, чтобы не подставлять стандартный контент
         }
+
+        // Для остальных вкладок используем статический контент
+        const tabContent = {
+            home: '<h1>Главная</h1><p>Добро пожаловать на главную страницу.</p>',
+            practice: '<h1>Практика</h1><p>Интерактивные упражнения и задачи.</p>',
+            tests: '<h1>Тесты</h1><p>Проверьте свои знания.</p>',
+            collections: '<h1>Подборки</h1><p>Подборки материалов по темам.</p>',
+            articles: '<h1>Статьи</h1><p>Полезные статьи и обзоры.</p>'
+        };
+
+        contentArea.innerHTML = tabContent[tabId] || '<h1>Страница не найдена</h1><p>Извините, такой вкладки нет.</p>';
     };
 
     // Функция показа уведомлений (общая для profile.js и profile_menu.js)
