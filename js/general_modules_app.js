@@ -15,7 +15,7 @@
 
         // Для вкладки "Учебник" загружаем карточку из внешнего файла
         if (tabId === 'textbook') {
-            fetch('forms/mini_card_form.html')
+            fetch('forms/theory_mini_card_form.html')
                 .then(response => {
                     if (!response.ok) throw new Error('Не удалось загрузить карточку');
                     return response.text();
@@ -24,7 +24,7 @@
                     contentArea.innerHTML = html;
                 })
                 .catch(error => {
-                    console.error('Ошибка загрузки mini_card_form.html:', error);
+                    console.error('Ошибка загрузки theory_mini_card_form.html:', error);
                     contentArea.innerHTML = '<h1>Учебник</h1><p>Не удалось загрузить материалы.</p>';
                 });
             return; // прерываем выполнение, чтобы не подставлять стандартный контент
