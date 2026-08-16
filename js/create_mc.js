@@ -3,6 +3,7 @@
     let activeTab = 'home';
     let currentTags = [];
     let dataLoaded = false;
+    let cardTemplate = null;
 
     function loadCards() {
         if (dataLoaded) return;
@@ -27,34 +28,26 @@
         return div.innerHTML;
     }
 
-    function createCardHTML(card) {
+    function loadCardTemplate() {
+        if (cardTemplate) return Promise.resolve(cardTemplate);
+        return fetch('forms/mini_card_form.html')
+            .then(res => res.text())
+            .then(html => {
+                cardTemplate = html;
+                return cardTemplate;
+            })
+            .catch(error => console.error("Error fetching HTML"));
+    }
+
+    function renderCard(card) {
         const tagsHtml = (card.tags || []).map(tag =>
             `<span class="tag-pill"><span class="tag-label">${escapeHtml(tag)}</span></span>`
         ).join('');
-        return `
-            <div class="card">
-                <div class="card-header">
-                    <div class="title-author-group">
-                        <div class="course-title">${escapeHtml(card.courseTitle)}</div>
-                        <div class="author-name">${escapeHtml(card.authorName)}</div>
-                    </div>
-                    <button class="wishlist-button" aria-label="Добавить в избранное">
-                        <i class="ci-Heart_01"></i>
-                    </button>
-                </div>
-                <div class="metadata-row">
-                    <div class="rating-group">
-                        <i class="ci-Star star-icon"></i>
-                        <span class="rating-value">4.8</span>
-                        <span class="rating-count">(120)</span>
-                    </div>
-                    <span class="divider-dot"></span>
-                    <span class="duration">2 ч 30 мин</span>
-                </div>
-                <div class="card-divider"></div>
-                <div class="tags-container">${tagsHtml}</div>
-            </div>
-        `;
+
+        return cardTemplate
+            .replace(/\${courseTitle}/g, escapeHtml(card.courseTitle))
+            .replace(/\${authorName}/g, escapeHtml(card.authorName))
+            .replace(/\${tags}/g, tagsHtml);
     }
 
     // Глобальная функция рендеринга – определена сразу
@@ -71,7 +64,7 @@
 
         const cards = cardsByTab[tabId] || [];
         cards.forEach(card => {
-            html += createCardHTML(card);
+            html += renderCard(card);
         });
 
         // Кнопка-карточка добавления
@@ -212,6 +205,9 @@
 
     // Инициализация обработчиков (после загрузки DOM)
     document.addEventListener('DOMContentLoaded', function() {
+        // Загружаем шаблон карточки заранее
+        loadCardTemplate();
+
         document.addEventListener('click', function(e) {
             const addBtn = e.target.closest('.add-card-button');
             if (addBtn) {

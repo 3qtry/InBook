@@ -1,7 +1,6 @@
 (function() {
     // Глобальная функция переключения вкладок
     window.switchTab = function(tabId) {
-        console.log('switchTab called with', tabId); // отладка
         const menuItems = document.querySelectorAll('.menu-item');
         const contentArea = document.getElementById('contentArea');
         if (!contentArea) return;
