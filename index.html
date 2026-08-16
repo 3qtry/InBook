@@ -10,6 +10,7 @@
     <!-- Подключаем стили для мини-карточек -->
     <link rel="stylesheet" href="assets/css/style_mini_card.css">
     <link rel="stylesheet" href="assets/css/style_create_mc.css">
+    <link rel="stylesheet" href="assets/css/style_edit_mc.css">
 </head>
 <body>
     <div class="app-container">
@@ -85,11 +86,31 @@
         </div>
     </div>
 
+    <!-- Модальное окно редактирования -->
+    <div class="modal-overlay" id="editCardModal">
+        <div class="modal-window">
+            <button class="modal-close" id="editCardModalClose"></button>
+            <div id="editCardModalContent">
+                <!-- Сюда подгрузится форма редактирования -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно удаления -->
+    <div class="modal-overlay" id="deleteCardModal">
+        <div class="modal-window">
+            <div id="deleteCardModalContent">
+                <!-- Сюда подгрузится форма удаления -->
+            </div>
+        </div>
+    </div>
+
     <script src="js/general_modules_app.js"></script>
     <script src="js/app.js"></script>
     <script src="js/profile.js"></script>
     <script src="js/profile_menu.js"></script>
     <script src="js/mini_card.js"></script>
     <script src="js/create_mc.js"></script>
+    <script src="js/edit_mc.js"></script>
 </body>
 </html>

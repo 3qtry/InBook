@@ -1,0 +1,28 @@
+<div class="edit-card-form">
+    <h2>Редактирование карточки</h2>
+    <div class="form-group">
+        <label for="editCourseTitle">Название курса</label>
+        <input type="text" id="editCourseTitle" placeholder="Введите название курса" />
+    </div>
+    <div class="form-group">
+        <label for="editAuthorName">Автор</label>
+        <input type="text" id="editAuthorName" placeholder="Введите имя автора" />
+    </div>
+    <div class="form-group">
+        <label>Теги</label>
+        <div class="tags-input-container">
+            <div class="tags-list" id="editTagsList"></div>
+            <div class="tag-input-wrapper">
+                <input type="text" id="editTagInput" placeholder="Введите тег" maxlength="20" />
+                <button type="button" id="editAddTagBtn" aria-label="Добавить тег">
+                    <i class="ci-Add_Plus_Circle"></i>
+                </button>
+            </div>
+        </div>
+        <span class="tag-counter" id="editTagCounter">0/5</span>
+    </div>
+    <div class="form-actions">
+        <button type="button" id="saveCardBtn" class="submit-button" disabled>Сохранить</button>
+        <button type="button" id="cancelEditBtn" class="cancel-button">Отменить</button>
+    </div>
+</div>

@@ -45,10 +45,41 @@
         ).join('');
 
         return cardTemplate
+            .replace(/\${cardId}/g, card.id)
             .replace(/\${courseTitle}/g, escapeHtml(card.courseTitle))
             .replace(/\${authorName}/g, escapeHtml(card.authorName))
             .replace(/\${tags}/g, tagsHtml);
     }
+
+    // Глобальный менеджер карточек
+    window.__cardManager = {
+        getCardsByTab: function(tabId) {
+            return cardsByTab[tabId] || [];
+        },
+        updateCard: function(tabId, cardId, newData) {
+            const cards = cardsByTab[tabId];
+            if (!cards) return;
+            const index = cards.findIndex(c => c.id === cardId);
+            if (index === -1) return;
+            // Сохраняем id и другие поля
+            cards[index] = { ...newData, id: cardId };
+            saveCards();
+            if (activeTab === tabId) {
+                window.renderCards(tabId);
+            }
+        },
+        deleteCard: function(tabId, cardId) {
+            const cards = cardsByTab[tabId];
+            if (!cards) return;
+            const index = cards.findIndex(c => c.id === cardId);
+            if (index === -1) return;
+            cards.splice(index, 1);
+            saveCards();
+            if (activeTab === tabId) {
+                window.renderCards(tabId);
+            }
+        }
+    };
 
     // Глобальная функция рендеринга – определена сразу
     window.renderCards = function(tabId) {
@@ -189,10 +220,14 @@
         });
         if (tagCounter) tagCounter.textContent = `${currentTags.length} / 5`;
     }
-
+    // Модицифируем функцию создания карточки (генерируем уникальный ID)
     function createCard(tabId, data) {
         if (!cardsByTab[tabId]) cardsByTab[tabId] = [];
-        cardsByTab[tabId].push(data);
+        const newCard = {
+            id: Date.now().toString(36) + Math.random().toString(36).substr(2, 5),
+            ...data
+        };
+        cardsByTab[tabId].push(newCard);
         saveCards();
         hideModal('createCardModal');
         if (activeTab === tabId) {
