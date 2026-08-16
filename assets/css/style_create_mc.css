@@ -1,0 +1,184 @@
+/* Форма создания карточки */
+.create-card-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px 0;
+}
+.create-card-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.create-card-form label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #64748B;
+}
+.create-card-form input[type="text"] {
+    box-sizing: border-box;
+    padding: 12px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #0F172A;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+}
+.create-card-form input[type="text"]:focus {
+    border-color: #4F46E5;
+}
+
+.tags-input-container {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px;
+    gap: 10px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    width: 100%;
+}
+.tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+}
+.tag-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    background: #EEF2FF;
+    border-radius: 100px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    color: #4F46E5;
+    gap: 4px;
+}
+.tag-chip .remove-tag {
+    background: none;
+    border: none;
+    color: #4F46E5;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0 2px;
+}
+.tag-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+.tag-input-wrapper input {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #0F172A;
+    outline: none;
+}
+.tag-input-wrapper input::placeholder {
+    color: #94A3B8;
+}
+.tag-input-wrapper button {
+    background: none;
+    border: none;
+    color: #64748B;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 50%;
+    transition: background 0.2s, color 0.2s;
+}
+.tag-input-wrapper button:hover {
+    background: #E2E8F0;
+    color: #0F172A;
+}
+.tag-counter {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 4px;
+}
+.submit-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px 20px;
+    gap: 8px;
+    background: #4F46E5;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+}
+.submit-button:hover {
+    background: #4338CA;
+}
+
+/* Кнопка-карточка (пустая) */
+.add-card-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    gap: 16px;
+    width: 320px;
+    height: 186px;
+    background: var(--bg-primary, #FFFFFF);
+    border: 2px dashed var(--border-color, #E2E8F0);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    flex: none;
+    box-sizing: border-box;
+    color: var(--text-secondary, #64748B);
+}
+.add-card-button:hover {
+    border-color: var(--accent-color, #4F46E5);
+    background: #F8FAFC;
+}
+.add-card-button i {
+    font-size: 32px;
+    color: var(--text-secondary, #64748B);
+}
+.add-card-button:hover i {
+    color: var(--accent-color, #4F46E5);
+}
+
+/* Модальное окно для создания карточки */
+#createCardModal .modal-window {
+    max-width: 480px;
+    padding: 28px;
+}
+
+/* Сетка карточек */
+.cards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+}

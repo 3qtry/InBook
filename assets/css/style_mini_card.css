@@ -4,7 +4,7 @@
     align-items: flex-start;
     padding: 20px;
     gap: 16px;
-    width: 340px;
+    width: 320px;
     height: 186px;
     background: var(--bg-primary, #FFFFFF);
     border: 1px solid var(--border-color, #E2E8F0);

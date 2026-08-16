@@ -1,0 +1,26 @@
+<div class="create-card-form">
+    <div class="form-group">
+        <label for="courseTitle">Название курса</label>
+        <input type="text" id="courseTitle" placeholder="Введите название курса" />
+    </div>
+    <div class="form-group">
+        <label for="authorName">Автор</label>
+        <input type="text" id="authorName" placeholder="Введите имя автора" />
+    </div>
+    <div class="form-group">
+        <label>Теги</label>
+        <div class="tags-input-container">
+            <div class="tags-list" id="tagsList"></div>
+            <div class="tag-input-wrapper">
+                <input type="text" id="tagInput" placeholder="Введите тег" maxlength="20" />
+                <button type="button" id="addTagBtn" aria-label="Добавить тег">
+                    <i class="ci-Add_Plus_Circle"></i>
+                </button>
+            </div>
+        </div>
+        <span class="tag-counter" id="tagCounter">0/5</span>
+    </div>
+    <button type="button" id="createCardBtn" class="submit-button">Создать карточку
+        <i class="ci-Caret_Circle_Right"></i>
+    </button>
+</div>

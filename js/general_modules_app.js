@@ -1,44 +1,33 @@
-// general_modules_app.js
 (function() {
     // Глобальная функция переключения вкладок
     window.switchTab = function(tabId) {
+        console.log('switchTab called with', tabId); // отладка
         const menuItems = document.querySelectorAll('.menu-item');
         const contentArea = document.getElementById('contentArea');
         if (!contentArea) return;
 
-        // Убираем активный класс у всех пунктов меню
+        // Снимаем активный класс
         menuItems.forEach(item => item.classList.remove('active'));
-
-        // Активируем выбранный пункт
         const activeItem = Array.from(menuItems).find(item => item.dataset.tab === tabId);
         if (activeItem) activeItem.classList.add('active');
 
-        // Для вкладки "Учебник" загружаем карточку из внешнего файла
-        if (tabId === 'textbook') {
-            fetch('forms/theory_mini_card_form.html')
-                .then(response => {
-                    if (!response.ok) throw new Error('Не удалось загрузить карточку');
-                    return response.text();
-                })
-                .then(html => {
-                    contentArea.innerHTML = html;
-                })
-                .catch(error => {
-                    console.error('Ошибка загрузки theory_mini_card_form.html:', error);
-                    contentArea.innerHTML = '<h1>Учебник</h1><p>Не удалось загрузить материалы.</p>';
-                });
-            return; // прерываем выполнение, чтобы не подставлять стандартный контент
+        // Для вкладок с карточками используем renderCards (из create_mc.js)
+        if (['textbook', 'practice', 'tests'].includes(tabId)) {
+            if (typeof window.renderCards === 'function') {
+                window.renderCards(tabId);
+            } else {
+                console.warn('renderCards not defined yet');
+                contentArea.innerHTML = '<h1>Загрузка...</h1>';
+            }
+            return;
         }
 
-        // Для остальных вкладок используем статический контент
+        // Остальные вкладки – статический контент
         const tabContent = {
             home: '<h1>Главная</h1><p>Добро пожаловать на главную страницу.</p>',
-            practice: '<h1>Практика</h1><p>Интерактивные упражнения и задачи.</p>',
-            tests: '<h1>Тесты</h1><p>Проверьте свои знания.</p>',
             collections: '<h1>Подборки</h1><p>Подборки материалов по темам.</p>',
             articles: '<h1>Статьи</h1><p>Полезные статьи и обзоры.</p>'
         };
-
         contentArea.innerHTML = tabContent[tabId] || '<h1>Страница не найдена</h1><p>Извините, такой вкладки нет.</p>';
     };
 
