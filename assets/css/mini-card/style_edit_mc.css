@@ -14,36 +14,28 @@
     justify-content: center;
     width: 32px;
     height: 32px;
-    background: var(--bg-secondary, #F1F5F9);
+    background: var(--bg-secondary);
     border: none;
     border-radius: 50%;
     cursor: pointer;
     transition: background 0.2s, color 0.2s;
-    color: var(--text-secondary, #64748B);
+    color: var(--text-secondary);
     position: relative;
 }
 
 .card-actions button:hover {
-    background: var(--accent-color, #4F46E5);
-    color: #fff;
+    background: var(--accent-color);
+    color: var(--text-third);
 }
 
 .card-actions button i {
     font-size: 16px;
 }
 
-/* Активное состояние wishlist */
-.wishlist-button.active {
-    background: #fee2e2;
-}
-.wishlist-button.active i {
-    color: #ef4444;
-}
-
 /* Кнопка удаления при наведении */
 .delete-button:hover {
-    background: #dc3545 !important;
-    color: #fff !important;
+    background: #b83636 !important;
+    color: var(--text-third) !important;
 }
 
 /* Модальное окно редактирования */
@@ -69,26 +61,30 @@
     font-weight: 700;
     font-size: 12px;
     text-transform: uppercase;
-    color: #64748B;
+    color: var(--text-secondary);
 }
 
 .edit-card-form input[type="text"],
 .edit-card-form input[type="email"] {
     box-sizing: border-box;
     padding: 12px;
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     font-family: 'Inter', sans-serif;
     font-size: 14px;
-    color: #0F172A;
+    color: var(--text-primary);
     width: 100%;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.edit-card-form input::placeholder {
+    color: var(--placeholder-color);
 }
 
 .edit-card-form input:focus {
-    border-color: #4F46E5;
+    border-color: var(--accent-color);
 }
 
 .edit-card-form .tags-input-container {
@@ -98,7 +94,8 @@
     align-items: flex-start;
     padding: 12px;
     gap: 10px;
-    background: #F8FAFC;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     width: 100%;
 }
@@ -114,19 +111,20 @@
     display: inline-flex;
     align-items: center;
     padding: 4px 10px;
-    background: #EEF2FF;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
     border-radius: 100px;
     font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 11px;
-    color: #4F46E5;
+    color: var(--tag-color);
     gap: 4px;
 }
 
 .edit-card-form .tag-chip .remove-tag {
     background: none;
     border: none;
-    color: #4F46E5;
+    color: var(--tag-color);
     cursor: pointer;
     font-size: 14px;
     line-height: 1;
@@ -143,27 +141,26 @@
 .edit-card-form .tag-input-wrapper input {
     flex: 1;
     padding: 8px 12px;
-    border: 1px solid #E2E8F0;
+    border: 1px solid var(--border-color);
     background: transparent;
     font-family: 'Inter', sans-serif;
     font-size: 14px;
-    color: #0F172A;
+    color: var(--text-primary);
     outline: none;
-    transition: border-color 0.2s;
 }
 
 .edit-card-form .tag-input-wrapper input:focus {
-    border-color: #4F46E5;
+    border-color: var(--accent-color);
 }
 
 .edit-card-form .tag-input-wrapper input::placeholder {
-    color: #94A3B8;
+    color: var(--placeholder-color);
 }
 
 .edit-card-form .tag-input-wrapper button {
     background: none;
     border: none;
-    color: #64748B;
+    color: var(--text-secondary);
     cursor: pointer;
     font-size: 20px;
     display: flex;
@@ -171,18 +168,18 @@
     justify-content: center;
     padding: 4px;
     border-radius: 50%;
-    transition: background 0.2s, color 0.2s;
+    transition: color 0.3s, background 0.3s;
 }
 
 .edit-card-form .tag-input-wrapper button:hover {
-    background: #E2E8F0;
-    color: #0F172A;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
 }
 
 .edit-card-form .tag-counter {
     font-family: 'Inter', sans-serif;
     font-size: 12px;
-    color: #64748B;
+    color: var(--text-secondary);
     margin-top: 4px;
 }
 
@@ -199,15 +196,15 @@
     align-items: center;
     padding: 14px 20px;
     gap: 8px;
-    background: #4F46E5;
+    background: var(--accent-color);
     border-radius: 8px;
     border: none;
     font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 14px;
-    color: #FFFFFF;
+    color: var(--text-third);
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background 0.2s, transform 0.1s ease;
 }
 
 .edit-card-form .submit-button:disabled {
@@ -217,7 +214,8 @@
 }
 
 .edit-card-form .submit-button:not(:disabled):hover {
-    background: #4338CA;
+    background: var(--accent-hover);
+    transform: scale(1.02);
 }
 
 .edit-card-form .cancel-button {
@@ -227,7 +225,7 @@
     align-items: center;
     padding: 14px 28px;
     background: transparent;
-    border: 1px solid #E2E8F0;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     font-family: 'Inter', sans-serif;
     font-weight: 600;
@@ -238,8 +236,8 @@
 }
 
 .edit-card-form .cancel-button:hover {
-    background: #F1F5F9;
-    border-color: #94A3B8;
+    background: var(--bg-secondary);
+    border-color: var(--text-secondary);
 }
 
 /* Модальное окно удаления */
@@ -265,35 +263,42 @@
 }
 
 .delete-modal-actions .btn-danger {
-    background: #dc3545;
-    color: #fff;
+    background: rgba(184, 54, 54, 0.8);
+    color: var(--text-third);
     border: none;
     padding: 10px 32px;
     border-radius: 8px;
     font-weight: 600;
     font-size: 14px;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background 0.2s, transform 0.1s ease;
 }
 
 .delete-modal-actions .btn-danger:hover {
-    background: #c82333;
+    background: #b83636;
+    transform: scale(1.02);
 }
 
 .delete-modal-actions .btn-secondary {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px 28px;
     background: transparent;
-    color: var(--text-secondary);
     border: 1px solid var(--border-color);
-    padding: 10px 32px;
     border-radius: 8px;
+    font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 14px;
+    color: var(--text-secondary);
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background 0.2s, border-color 0.2s;
 }
 
 .delete-modal-actions .btn-secondary:hover {
     background: var(--bg-secondary);
+    border-color: var(--text-secondary);
 }
 
 /* Модальное окно — без крестика */

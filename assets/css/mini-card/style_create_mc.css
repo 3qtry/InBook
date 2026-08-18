@@ -17,23 +17,28 @@
     font-weight: 700;
     font-size: 12px;
     text-transform: uppercase;
-    color: #64748B;
+    color: var(--text-secondary);
 }
 .create-card-form input[type="text"] {
     box-sizing: border-box;
     padding: 12px;
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     font-family: 'Inter', sans-serif;
     font-size: 14px;
-    color: #0F172A;
+    color: var(--text-primary);
     width: 100%;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
 }
-.create-card-form input[type="text"]:focus {
-    border-color: #4F46E5;
+
+.create-card-form input::placeholder {
+    color: var(--placeholder-color);
+}
+
+.create-card-form input:focus {
+    border-color: var(--accent-color);
 }
 
 .tags-input-container {
@@ -43,8 +48,8 @@
     align-items: flex-start;
     padding: 12px;
     gap: 10px;
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     width: 100%;
 }
@@ -58,18 +63,19 @@
     display: inline-flex;
     align-items: center;
     padding: 4px 10px;
-    background: #EEF2FF;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
     border-radius: 100px;
     font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 11px;
-    color: #4F46E5;
+    color: var(--tag-color);
     gap: 4px;
 }
 .tag-chip .remove-tag {
     background: none;
     border: none;
-    color: #4F46E5;
+    color: var(--tag-color);
     cursor: pointer;
     font-size: 14px;
     line-height: 1;
@@ -84,20 +90,20 @@
 .tag-input-wrapper input {
     flex: 1;
     padding: 8px 12px;
-    border: none;
+    border: 1px solid var(--border-color);
     background: transparent;
     font-family: 'Inter', sans-serif;
     font-size: 14px;
-    color: #0F172A;
+    color: var(--text-primary);
     outline: none;
 }
 .tag-input-wrapper input::placeholder {
-    color: #94A3B8;
+    color: var(--placeholder-color);
 }
 .tag-input-wrapper button {
     background: none;
     border: none;
-    color: #64748B;
+    color: var(--text-secondary);
     cursor: pointer;
     font-size: 20px;
     display: flex;
@@ -105,16 +111,16 @@
     justify-content: center;
     padding: 4px;
     border-radius: 50%;
-    transition: background 0.2s, color 0.2s;
+    transition: color 0.3s, background 0.3s;
 }
 .tag-input-wrapper button:hover {
-    background: #E2E8F0;
-    color: #0F172A;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
 }
 .tag-counter {
     font-family: 'Inter', sans-serif;
     font-size: 12px;
-    color: #64748B;
+    color: var(--text-secondary);
     margin-top: 4px;
 }
 .submit-button {
@@ -123,19 +129,20 @@
     align-items: center;
     padding: 14px 20px;
     gap: 8px;
-    background: #4F46E5;
+    background: var(--accent-color);
     border-radius: 8px;
     border: none;
     font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 14px;
-    color: #FFFFFF;
+    color: var(--text-third);
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background 0.2s, transform 0.1s ease;
     width: 100%;
 }
 .submit-button:hover {
-    background: #4338CA;
+    background: var(--accent-hover);
+    transform: scale(1.02);
 }
 
 /* Кнопка-карточка (пустая) */
@@ -148,25 +155,25 @@
     gap: 16px;
     width: 320px;
     height: 186px;
-    background: var(--bg-primary, #FFFFFF);
-    border: 2px dashed var(--border-color, #E2E8F0);
+    background: var(--bg-primary);
+    border: 2px dashed var(--border-color);
     border-radius: 16px;
     cursor: pointer;
     transition: border-color 0.2s, background 0.2s;
     flex: none;
     box-sizing: border-box;
-    color: var(--text-secondary, #64748B);
+    color: var(--text-secondary);
 }
 .add-card-button:hover {
-    border-color: var(--accent-color, #4F46E5);
-    background: #F8FAFC;
+    border-color: var(--accent-color);
+    background: var(--bg-secondary);
 }
 .add-card-button i {
     font-size: 32px;
-    color: var(--text-secondary, #64748B);
+    color: var(--text-secondary);
 }
 .add-card-button:hover i {
-    color: var(--accent-color, #4F46E5);
+    color: var(--accent-color);
 }
 
 /* Модальное окно для создания карточки */

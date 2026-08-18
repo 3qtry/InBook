@@ -30,7 +30,7 @@
 
     function loadCardTemplate() {
         if (cardTemplate) return Promise.resolve(cardTemplate);
-        return fetch('forms/mini_card_form.html')
+        return fetch('forms/mini-card/mini_card_form.html')
             .then(res => res.text())
             .then(html => {
                 cardTemplate = html;
@@ -118,7 +118,7 @@
         const modalContent = document.getElementById('createCardModalContent');
         if (!modalContent) return;
         if (!modalContent.dataset.loaded) {
-            fetch('forms/create_mc_form.html')
+            fetch('forms/mini-card/create_mc_form.html')
                 .then(res => res.text())
                 .then(html => {
                     modalContent.innerHTML = html;

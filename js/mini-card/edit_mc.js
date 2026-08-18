@@ -33,7 +33,7 @@
         if (!modalContent) return;
 
         if (!modalContent.dataset.loaded) {
-            fetch('forms/edit_mc_form.html')
+            fetch('forms/mini-card/edit_mc_form.html')
                 .then(res => res.text())
                 .then(html => {
                     modalContent.innerHTML = html;
@@ -183,7 +183,7 @@
         if (!modalContent) return;
 
         if (!modalContent.dataset.loaded) {
-            fetch('forms/delete_mc_form.html')
+            fetch('forms/mini-card/delete_mc_form.html')
                 .then(res => res.text())
                 .then(html => {
                     modalContent.innerHTML = html;

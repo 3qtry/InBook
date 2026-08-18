@@ -1,0 +1,202 @@
+/* Личный кабинет (профиль, меню, редактирование) */
+/* Горизонтальное меню */
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.profile-header h1 {
+    margin: 0;
+    font-size: 29px;
+    font-weight: 600;
+}
+
+.profile-menu ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 0;
+}
+
+.profile-menu-item {
+    padding: 8px 20px;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--text-secondary);
+    border-right: 1px solid var(--border-color);
+    transition: background-color var(--transition), color var(--transition);
+    user-select: none;
+    font-size: 15px;
+}
+
+.profile-menu-item:last-child {
+    border-right: none;
+}
+
+.profile-menu-item:hover {
+    background-color: var(--menu-hover-color);
+    color: var(--text-primary);
+}
+
+.profile-menu-item.active {
+    background-color: var(--accent-color);
+    color: var(--text-third);
+}
+
+.profile-menu-item.active:hover {
+    background-color: var(--accent-hover);
+}
+
+/* Вкладки внутри ЛК */
+.profile-tab {
+    animation: fadeIn 0.25s ease;
+    padding-top: 8px;
+}
+
+.profile-tab p {
+    color: var(--text-secondary);
+    font-size: 16px;
+}
+
+/* Форма редактирования профиля */
+.profile-edit-form {
+    background: var(--bg-secondary);
+    padding: 24px 28px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    max-width: 600px;
+}
+
+.profile-field-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+.profile-field-group label {
+    min-width: 130px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+.profile-field-value {
+    color: var(--text-primary);
+    font-size: 16px;
+    padding: 6px 0;
+    margin-left: auto;          /* прижимаем к правому краю */
+    text-align: right;          /* выравнивание текста вправо */
+    min-width: 100px;
+}
+.profile-field-group input {
+    width: 300px;
+    max-width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 15px;
+    transition: border-color var(--transition);
+    margin-left: auto;          /* прижимаем к правому краю */
+}
+.profile-field-group input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* Блок с паролями (появляется при редактировании) */
+#passwordEditBlock {
+    border-top: 1px dashed var(--border-color);
+    padding-top: 14px;
+    margin-top: 6px;
+}
+
+#passwordEditBlock .profile-field-group {
+    margin-bottom: 10px;
+}
+
+/* Кнопки действий в профиле */
+.profile-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.profile-actions-left {
+    display: flex;
+    gap: 12px;
+}
+
+.profile-actions-right {
+    display: flex;
+    gap: 12px;
+}
+
+#saveProfileBtn {
+    background-color: var(--accent-color);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#saveProfileBtn:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+}
+
+#saveProfileBtn:disabled {
+    background-color: #A5B4FC;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.btn-logout {
+    background-color: rgba(184, 54, 54, 0.8) !important;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 32px;
+}
+
+.btn-logout:hover {
+    background-color: #b83636 !important;
+}
+
+.btn-cancel {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px 28px;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn-cancel:hover {
+    background: var(--bg-secondary);
+    border-color: var(--text-secondary);
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

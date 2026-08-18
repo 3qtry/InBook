@@ -1,0 +1,56 @@
+/* Переменные (светлая / тёмная тема) */
+:root {
+    --bg-primary: #F8F9FA;
+    --bg-secondary: #f1f1f1;
+    --text-primary: #212529;
+    --text-secondary: #495057;
+    --text-third: #f1f1f1;
+    --border-color: #dee2e6;
+    --accent-color: #4F46E5;
+    --accent-hover: #4338CA;
+    --radius: 8px;
+    --header-height: 60px;
+    --sidebar-width: 200px;
+    --transition: 0.2s ease;
+    --tag-color: #4F46E5;
+    --placeholder-color: #8e959c;
+    --menu-hover-color: rgba(78, 70, 229, 0.15);
+}
+
+[data-theme="dark"] {
+    --bg-primary: #1e1e2f;
+    --bg-secondary: #2a2a3d;
+    --text-primary: #e9ecef;
+    --text-secondary: #ced4da;
+    --text-third: #f1f1f1;
+    --border-color: #52525f;
+    --accent-color: #4F46E5;
+    --radius: 8px;
+    --header-height: 60px;
+    --sidebar-width: 200px;
+    --transition: 0.2s ease;
+    --tag-color: #a09ce7;
+    --placeholder-color: #bcc2c7;
+    --menu-hover-color: rgba(160, 156, 231, 0.15);
+}
+
+/* Общие сбросы */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
