@@ -140,6 +140,11 @@
     transition: background 0.2s, transform 0.1s ease;
     width: 100%;
 }
+
+.submit-button i {
+    font-size: 20px;
+}
+
 .submit-button:hover {
     background: var(--accent-hover);
     transform: scale(1.02);
