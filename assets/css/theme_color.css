@@ -15,6 +15,7 @@
     --tag-color: #4F46E5;
     --placeholder-color: #8e959c;
     --menu-hover-color: rgba(78, 70, 229, 0.15);
+    --btn-editor-code: #e4e4e4;
 }
 
 [data-theme="dark"] {
@@ -32,6 +33,7 @@
     --tag-color: #a09ce7;
     --placeholder-color: #bcc2c7;
     --menu-hover-color: rgba(160, 156, 231, 0.15);
+    --btn-editor-code: #3e3f50;
 }
 
 /* Общие сбросы */

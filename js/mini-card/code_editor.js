@@ -1,9 +1,7 @@
-// code_editor.js
 (function() {
     let pyodideReady = false;
     let pyodide = null;
 
-    // Подключаем скрипт Pyodide, если он ещё не загружен
     async function loadPyodideScript() {
         return new Promise((resolve, reject) => {
             if (window.loadPyodide) {
@@ -24,7 +22,7 @@
         if (statusEl) statusEl.textContent = 'Загрузка Python...';
 
         try {
-            await loadPyodideScript(); // убедимся, что скрипт подключен
+            await loadPyodideScript();
             pyodide = await window.loadPyodide({
                 indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.24.1/full/'
             });
@@ -48,7 +46,6 @@
         statusEl.textContent = 'Выполнение...';
         outputEl.textContent = '';
 
-        // Перенаправляем вывод Python в наш элемент
         pyodide.setStdout({ batched: (text) => { outputEl.textContent += text + '\n'; } });
         pyodide.setStderr({ batched: (text) => { outputEl.textContent += text + '\n'; } });
 
@@ -63,16 +60,66 @@
 
     function initCodeEditor() {
         const runBtn = document.getElementById('runCodeBtn');
+        const copyBtn = document.getElementById('copyCodeBtn');
+        const clearBtn = document.getElementById('clearCodeBtn');
         const codeInput = document.getElementById('codeInput');
-        if (!runBtn || !codeInput) return;
+        const lineNumbers = document.getElementById('lineNumbers');
+        const statusEl = document.getElementById('editorStatus');
+        if (!runBtn || !codeInput || !lineNumbers) return;
 
-        // Загружаем Pyodide сразу после открытия редактора
+        // Функция обновления нумерации строк
+        function updateLineNumbers() {
+            const lines = codeInput.value.split('\n').length;
+            let numbers = '';
+            for (let i = 1; i <= lines; i++) {
+                numbers += i + '\n';
+            }
+            lineNumbers.textContent = numbers;
+        }
+
+        // Синхронизация прокрутки
+        codeInput.addEventListener('scroll', () => {
+            lineNumbers.scrollTop = codeInput.scrollTop;
+        });
+
+        // Обновление при вводе
+        codeInput.addEventListener('input', updateLineNumbers);
+
+        // Обновление при изменении размера textarea (resize)
+        const resizeObserver = new ResizeObserver(() => {
+            updateLineNumbers();
+        });
+        resizeObserver.observe(codeInput);
+
+        // Первоначальное обновление
+        updateLineNumbers();
+
+        // Загрузка Pyodide
         loadPyodide();
 
+        // Кнопка запуска
         runBtn.addEventListener('click', () => {
             runPythonCode(codeInput.value);
         });
 
+        // Кнопка копирования
+        copyBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(codeInput.value);
+                showNotification('Код скопирован!');
+            } catch (err) {
+                console.error('Ошибка копирования:', err);
+            }
+        });
+
+        // Кнопка очистки
+        clearBtn.addEventListener('click', () => {
+            codeInput.value = '';
+            updateLineNumbers();
+            codeInput.focus();
+        });
+
+        // Горячая клавиша Ctrl+Enter
         codeInput.addEventListener('keydown', (e) => {
             if (e.ctrlKey && e.key === 'Enter') {
                 e.preventDefault();
