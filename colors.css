@@ -1,0 +1,91 @@
+/* --- Переменные для светлой темы (по умолчанию) --- */
+:root {
+    /* Фон и текст редактора (светлая тема) */
+    --editor-bg: #FFFFFF;
+    --editor-fg: #3B3B3B;
+
+    /* Нумерация строк */
+    --editor-gutter-bg: var(--editor-bg);
+    --editor-gutter-border: #D3D3D3;
+    --editor-linenumber-fg: #237893;
+    --editor-linenumber-active-fg: #0431FA;
+
+    /* Курсор */
+    --editor-cursor-color: #005FB8;
+
+    /* Выделение */
+    --editor-selection-bg: #ADD6FF80;
+    --editor-inactive-selection-bg: #E5EBF1;
+
+    /* Активная строка */
+    --editor-activeline-bg: #EAEAEA40;
+
+    /* Совпадающие скобки */
+    --editor-bracket-match-bg: #0069CC40;
+    --editor-bracket-match-border: #F0F1F2FF;
+
+    /* Плейсхолдер */
+    --editor-placeholder-color: #999999;
+
+    /* --- Синтаксис Python (Light Modern) --- */
+    --syntax-keyword: #AF00DB;
+    --syntax-def: #795E26;
+    --syntax-variable: #001080;
+    --syntax-variable-2: #001080;
+    --syntax-variable-3: #267f99;
+    --syntax-number: #098658;
+    --syntax-string: #a31515;
+    --syntax-string-2: #a31515;
+    --syntax-comment: #008000;
+    --syntax-builtin: #795E26;
+    --syntax-operator: #000000;
+    --syntax-property: #001080;
+    --syntax-atom: #0000ff;
+    --syntax-meta: #808080;
+}
+
+/* --- Переменные для тёмной темы --- */
+[data-theme="dark"] {
+    /* Фон и текст редактора (тёмная тема) */
+    --editor-bg: #1F1F1F;
+    --editor-fg: #CCCCCC;
+
+    /* Нумерация строк */
+    --editor-gutter-bg: var(--editor-bg);
+    --editor-gutter-border: #3C3C3C;
+    --editor-linenumber-fg: #6E7681;
+    --editor-linenumber-active-fg: #CCCCCC;
+
+    /* Курсор */
+    --editor-cursor-color: #CCCCCC;
+
+    /* Выделение */
+    --editor-selection-bg: #264F78;
+    --editor-inactive-selection-bg: #3A3D41;
+
+    /* Активная строка */
+    --editor-activeline-bg: rgba(255, 255, 255, 0.04);
+
+    /* Совпадающие скобки */
+    --editor-bracket-match-bg: #3994BC55;
+    --editor-bracket-match-border: #2A2B2CFF;
+
+    /* Плейсхолдер */
+    --editor-placeholder-color: #6A6A6A;
+
+    /* --- Синтаксис Python (Dark Modern) --- */
+    --syntax-keyword: #C586C0;
+    --syntax-def: #DCDCAA;
+    --syntax-variable: #9CDCFE;
+    --syntax-variable-2: #9CDCFE;
+    --syntax-variable-3: #4EC9B0;
+    --syntax-number: #b5cea8;
+    --syntax-string: #ce9178;
+    --syntax-string-2: #ce9178;
+    --syntax-comment: #6A9955;
+    --syntax-builtin: #DCDCAA;
+    --syntax-operator: #d4d4d4;
+    --syntax-property: #9CDCFE;
+    --syntax-atom: #569cd6;
+    --syntax-meta: #808080;
+}

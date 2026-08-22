@@ -84,6 +84,23 @@ function openCardPage(title, cardId) {
                 titleElement.textContent = title;
             }
 
+            loadCodeEditor();
+        });
+}
+
+// Загружаем редактор кода
+function loadCodeEditor() {
+    const placeholder = document.getElementById('codeEditorPlaceholder');
+    if (!placeholder) return;
+
+    fetch('forms/mini-card/code_editor_form.html')
+        .then(response => response.text())
+        .then(html => {
+            placeholder.innerHTML = html;
+            // Инициализируем логику редактора
+            if (window.initCodeEditor) {
+                window.initCodeEditor();
+            }
         });
 }
 

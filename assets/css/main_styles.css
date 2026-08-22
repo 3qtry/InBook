@@ -7,6 +7,7 @@
 @import url('mini-card/style_mini_card.css');
 @import url('style_modal_window.css');
 @import url('style_notifications.css');
+@import url('mini-card/code_editor.css');
 
 /* Шапка (Header) */
 .header {
