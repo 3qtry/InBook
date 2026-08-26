@@ -1,5 +1,5 @@
 .code-editor-container {
-    margin-top: 20px;
+    margin-top: 10px;
     border: 1px solid var(--border-color);
     border-radius: 8px;
     background: var(--bg-secondary);
@@ -7,6 +7,35 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+}
+
+/* Обёртка для кнопки удаления + редактора */
+.code-editor-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.delete-editor-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.delete-editor-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    background: transparent;
+    color: #b83636;
+    border: 1px solid rgba(184, 54, 54, 0.4);
+    border-radius: var(--radius);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.delete-editor-btn:hover {
+    background: rgba(184, 54, 54, 0.1);
+    border-color: #b83636;
 }
 
 .editor-header {

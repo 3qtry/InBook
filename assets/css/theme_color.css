@@ -48,7 +48,7 @@ body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.5;
-    transition: background-color var(--transition), color var(--transition);
+    transition: color var(--transition);
 }
 
 .app-container {

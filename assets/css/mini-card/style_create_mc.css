@@ -41,88 +41,6 @@
     border-color: var(--accent-color);
 }
 
-.tags-input-container {
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 12px;
-    gap: 10px;
-    background: var(--bg-primary);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    width: 100%;
-}
-.tags-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    width: 100%;
-}
-.tag-chip {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 10px;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: 100px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    font-size: 11px;
-    color: var(--tag-color);
-    gap: 4px;
-}
-.tag-chip .remove-tag {
-    background: none;
-    border: none;
-    color: var(--tag-color);
-    cursor: pointer;
-    font-size: 14px;
-    line-height: 1;
-    padding: 0 2px;
-}
-.tag-input-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    width: 100%;
-}
-.tag-input-wrapper input {
-    flex: 1;
-    padding: 8px 12px;
-    border: 1px solid var(--border-color);
-    background: transparent;
-    font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    color: var(--text-primary);
-    outline: none;
-}
-.tag-input-wrapper input::placeholder {
-    color: var(--placeholder-color);
-}
-.tag-input-wrapper button {
-    background: none;
-    border: none;
-    color: var(--text-secondary);
-    cursor: pointer;
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px;
-    border-radius: 50%;
-    transition: color 0.3s, background 0.3s;
-}
-.tag-input-wrapper button:hover {
-    background: var(--bg-secondary);
-    color: var(--text-primary);
-}
-.tag-counter {
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    color: var(--text-secondary);
-    margin-top: 4px;
-}
 .submit-button {
     display: flex;
     justify-content: center;
@@ -164,7 +82,6 @@
     border: 2px dashed var(--border-color);
     border-radius: 16px;
     cursor: pointer;
-    transition: border-color 0.2s, background 0.2s;
     flex: none;
     box-sizing: border-box;
     color: var(--text-secondary);

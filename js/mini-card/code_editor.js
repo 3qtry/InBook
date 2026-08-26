@@ -126,6 +126,17 @@
                 runBtn.click();
             }
         });
+
+        // Кнопка удаления редактора
+        const deleteBtn = document.getElementById('deleteEditorBtn');
+        if (deleteBtn) {
+            deleteBtn.addEventListener('click', () => {
+                const wrapper = deleteBtn.closest('.code-editor-wrapper');
+                if (wrapper) {
+                    wrapper.remove();
+                }
+            });
+        }
     }
 
     window.initCodeEditor = initCodeEditor;
