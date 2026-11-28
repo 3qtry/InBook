@@ -1,15 +1,15 @@
 /* ==========================================================================
    Импорты модулей стилей (переменные темы всегда идут первыми)
    ========================================================================== */
-@import url('theme_color.css');
-@import url('coolicons.css');
-@import url('mini-card/style_create_mc.css');
-@import url('mini-card/style_edit_mc.css');
-@import url('style_LK.css');
-@import url('mini-card/style_mini_card.css');
-@import url('style_modal_window.css');
-@import url('style_notifications.css');
-@import url('mini-card/code_editor.css');
+@import url('theme_color.css?v=1.2');
+@import url('coolicons.css?v=1.2');
+@import url('mini-card/style_create_mc.css?v=1.2');
+@import url('mini-card/style_edit_mc.css?v=1.2');
+@import url('style_LK.css?v=1.2');
+@import url('mini-card/style_mini_card.css?v=1.2');
+@import url('style_modal_window.css?v=1.2');
+@import url('style_notifications.css?v=1.2');
+@import url('mini-card/code_editor.css?v=1.2');
 
 /* ==========================================================================
    Шапка и верхняя панель навигации (Header & Top Navigation)
