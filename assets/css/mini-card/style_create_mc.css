@@ -1,36 +1,85 @@
+/* ==========================================================================
+   Сетка карточек и форма создания карточки
+   ========================================================================== */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 20px;
+    margin-top: 8px;
+    width: 100%;
+}
+
+/* Кнопка-карточка добавления */
+.add-card-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    gap: 10px;
+    width: 100%;
+    min-height: 186px;
+    background: var(--bg-surface);
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.add-card-button:hover {
+    border-color: var(--accent-color);
+    background: var(--bg-secondary);
+    color: var(--accent-color);
+}
+
+.add-card-button i {
+    font-size: 32px;
+    color: inherit;
+    transition: color var(--transition);
+}
+
+.add-card-label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
 /* Форма создания карточки */
 .create-card-form {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 20px;
     width: 100%;
-    max-width: 420px;
-    padding: 20px 0;
 }
+
+.create-card-form h2 {
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
 .create-card-form .form-group {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
+
 .create-card-form label {
-    font-family: 'Inter', sans-serif;
     font-weight: 700;
     font-size: 12px;
     text-transform: uppercase;
     color: var(--text-secondary);
 }
+
 .create-card-form input[type="text"] {
-    box-sizing: border-box;
     padding: 12px;
     background: var(--bg-primary);
     border: 1px solid var(--border-color);
-    border-radius: 8px;
-    font-family: 'Inter', sans-serif;
+    border-radius: var(--radius);
     font-size: 14px;
     color: var(--text-primary);
     width: 100%;
     outline: none;
-    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+    transition: border-color var(--transition), background-color var(--transition);
 }
 
 .create-card-form input::placeholder {
@@ -45,17 +94,16 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 14px 20px;
+    padding: 13px 20px;
     gap: 8px;
     background: var(--accent-color);
-    border-radius: 8px;
+    border-radius: var(--radius);
     border: none;
-    font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 14px;
     color: var(--text-third);
     cursor: pointer;
-    transition: background 0.2s, transform 0.1s ease;
+    transition: background-color var(--transition), transform 0.1s ease;
     width: 100%;
 }
 
@@ -63,51 +111,17 @@
     font-size: 20px;
 }
 
-.submit-button:hover {
+.submit-button:hover:not(:disabled) {
     background: var(--accent-hover);
-    transform: scale(1.02);
-}
-
-/* Кнопка-карточка (пустая) */
-.add-card-button {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    gap: 16px;
-    width: 320px;
-    height: 186px;
-    background: var(--bg-primary);
-    border: 2px dashed var(--border-color);
-    border-radius: 16px;
-    cursor: pointer;
-    flex: none;
-    box-sizing: border-box;
-    color: var(--text-secondary);
-}
-.add-card-button:hover {
-    border-color: var(--accent-color);
-    background: var(--bg-secondary);
-}
-.add-card-button i {
-    font-size: 32px;
-    color: var(--text-secondary);
-}
-.add-card-button:hover i {
-    color: var(--accent-color);
 }
 
 /* Модальное окно для создания карточки */
 #createCardModal .modal-window {
     max-width: 480px;
-    padding: 28px;
 }
 
-/* Сетка карточек */
-.cards-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 16px;
+@media (max-width: 480px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
 }

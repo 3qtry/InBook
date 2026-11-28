@@ -1,17 +1,31 @@
 (function() {
+    'use strict';
+
+    const CARDS_STORAGE_KEY = 'cardsByTab';
+    const TAB_LIST = ['textbook', 'practice', 'tests'];
+
     let cardsByTab = { textbook: [], practice: [], tests: [] };
     let activeTab = 'home';
     let currentTags = [];
     let dataLoaded = false;
     let cardTemplate = null;
 
+    const escapeHtml = (text) => window.AppUtils.escapeHtml(text);
+    const showModal = (id) => window.AppUtils.showModal(id);
+    const hideModal = (id) => window.AppUtils.hideModal(id);
+
     function loadCards() {
         if (dataLoaded) return;
-        const stored = localStorage.getItem('cardsByTab');
+        const stored = localStorage.getItem(CARDS_STORAGE_KEY);
         if (stored) {
             try {
-                cardsByTab = JSON.parse(stored);
-            } catch(e) {
+                const parsed = JSON.parse(stored);
+                cardsByTab = {
+                    textbook: Array.isArray(parsed.textbook) ? parsed.textbook : [],
+                    practice: Array.isArray(parsed.practice) ? parsed.practice : [],
+                    tests: Array.isArray(parsed.tests) ? parsed.tests : []
+                };
+            } catch (e) {
                 cardsByTab = { textbook: [], practice: [], tests: [] };
             }
         }
@@ -19,104 +33,199 @@
     }
 
     function saveCards() {
-        localStorage.setItem('cardsByTab', JSON.stringify(cardsByTab));
+        localStorage.setItem(CARDS_STORAGE_KEY, JSON.stringify(cardsByTab));
     }
 
-    function escapeHtml(text) {
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
+    function getFallbackTemplate() {
+        return `
+            <div class="card" data-card-id="\${cardId}" data-card-tab="\${cardTab}">
+                <div class="card-header">
+                    <div class="title-author-group">
+                        <div class="course-title">\${courseTitle}</div>
+                        <div class="author-name">\${authorName}</div>
+                    </div>
+                    <div class="card-actions">
+                        <button type="button" class="wishlist-button \${favoriteClass}" aria-label="Добавить в избранное">
+                            <i class="ci-Heart_01 \${favoriteClass}"></i>
+                        </button>
+                        <button type="button" class="edit-button" aria-label="Редактировать карточку">
+                            <i class="ci-Edit_Pencil_01"></i>
+                        </button>
+                        <button type="button" class="delete-button" aria-label="Удалить карточку">
+                            <i class="ci-Trash_Full"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="metadata-row">
+                    <div class="rating-group">
+                        <i class="ci-Star star-icon"></i>
+                        <span class="rating-value">4.8</span>
+                        <span class="rating-count">(120)</span>
+                    </div>
+                    <span class="divider-dot"></span>
+                    <span class="duration">2 ч 30 мин</span>
+                </div>
+                <div class="card-divider"></div>
+                <div class="tags-container">\${tags}</div>
+            </div>
+        `;
     }
 
     function loadCardTemplate() {
         if (cardTemplate) return Promise.resolve(cardTemplate);
         return fetch('forms/mini-card/mini_card_form.html')
-            .then(res => res.text())
+            .then(res => {
+                if (!res.ok) throw new Error('Не удалось загрузить шаблон карточки');
+                return res.text();
+            })
             .then(html => {
                 cardTemplate = html;
                 return cardTemplate;
             })
-            .catch(error => console.error("Error fetching HTML"));
+            .catch(error => {
+                console.warn('Используется встроенный шаблон карточки:', error);
+                cardTemplate = getFallbackTemplate();
+                return cardTemplate;
+            });
     }
 
-    function renderCard(card) {
+    function renderCardHtml(card, tabId = '') {
+        const template = cardTemplate || getFallbackTemplate();
         const tagsHtml = (card.tags || []).map(tag =>
             `<span class="tag-pill"><span class="tag-label">${escapeHtml(tag)}</span></span>`
         ).join('');
+        const favoriteClass = card.isFavorite ? 'active' : '';
 
-        return cardTemplate
-            .replace(/\${cardId}/g, card.id)
-            .replace(/\${courseTitle}/g, escapeHtml(card.courseTitle))
-            .replace(/\${authorName}/g, escapeHtml(card.authorName))
-            .replace(/\${tags}/g, tagsHtml);
+        return template
+            .replace(/\$\{cardId\}/g, escapeHtml(card.id))
+            .replace(/\$\{cardTab\}/g, escapeHtml(tabId))
+            .replace(/\$\{favoriteClass\}/g, favoriteClass)
+            .replace(/\$\{courseTitle\}/g, escapeHtml(card.courseTitle))
+            .replace(/\$\{authorName\}/g, escapeHtml(card.authorName))
+            .replace(/\$\{tags\}/g, tagsHtml);
+    }
+
+    function findCardLocation(cardId, preferredTab) {
+        loadCards();
+        if (preferredTab && cardsByTab[preferredTab]) {
+            const idx = cardsByTab[preferredTab].findIndex(c => c.id === cardId);
+            if (idx !== -1) return { tab: preferredTab, index: idx };
+        }
+        for (const tab of TAB_LIST) {
+            const idx = (cardsByTab[tab] || []).findIndex(c => c.id === cardId);
+            if (idx !== -1) return { tab, index: idx };
+        }
+        return null;
     }
 
     // Глобальный менеджер карточек
     window.__cardManager = {
-        getCardsByTab: function(tabId) {
+        getCardsByTab(tabId) {
+            loadCards();
             return cardsByTab[tabId] || [];
         },
-        updateCard: function(tabId, cardId, newData) {
-            const cards = cardsByTab[tabId];
-            if (!cards) return;
-            const index = cards.findIndex(c => c.id === cardId);
-            if (index === -1) return;
-            // Сохраняем id и другие поля
-            cards[index] = { ...newData, id: cardId };
+        getFavoriteCards() {
+            loadCards();
+            const result = [];
+            TAB_LIST.forEach(tab => {
+                (cardsByTab[tab] || []).forEach(card => {
+                    if (card.isFavorite) {
+                        result.push({ card, tab });
+                    }
+                });
+            });
+            return result;
+        },
+        toggleFavorite(tabId, cardId) {
+            const loc = findCardLocation(cardId, tabId);
+            if (!loc) return false;
+            const card = cardsByTab[loc.tab][loc.index];
+            card.isFavorite = !card.isFavorite;
             saveCards();
-            if (activeTab === tabId) {
-                window.renderCards(tabId);
+            return Boolean(card.isFavorite);
+        },
+        updateCard(tabId, cardId, newData) {
+            const loc = findCardLocation(cardId, tabId);
+            if (!loc) return;
+            const existing = cardsByTab[loc.tab][loc.index];
+            cardsByTab[loc.tab][loc.index] = {
+                ...existing,
+                ...newData,
+                id: cardId
+            };
+            saveCards();
+            this.refreshCurrentView(loc.tab);
+        },
+        deleteCard(tabId, cardId) {
+            const loc = findCardLocation(cardId, tabId);
+            if (!loc) return;
+            cardsByTab[loc.tab].splice(loc.index, 1);
+            saveCards();
+            this.refreshCurrentView(loc.tab);
+        },
+        refreshCurrentView(changedTab) {
+            const activeMenuItem = document.querySelector('.menu-item.active');
+            const currentMenuTab = activeMenuItem ? activeMenuItem.dataset.tab : activeTab;
+            if (currentMenuTab === changedTab) {
+                window.renderCards(changedTab);
+            } else if (currentMenuTab === 'home' && window.AppUtils) {
+                window.AppUtils.renderHomeDashboard();
             }
         },
-        deleteCard: function(tabId, cardId) {
-            const cards = cardsByTab[tabId];
-            if (!cards) return;
-            const index = cards.findIndex(c => c.id === cardId);
-            if (index === -1) return;
-            cards.splice(index, 1);
-            saveCards();
-            if (activeTab === tabId) {
-                window.renderCards(tabId);
-            }
-        }
+        renderCardHtml
     };
 
-    // Глобальная функция рендеринга – определена сразу
+    // Глобальная функция рендеринга карточек раздела
     window.renderCards = function(tabId) {
-        if (!['textbook', 'practice', 'tests'].includes(tabId)) return;
+        if (!TAB_LIST.includes(tabId)) return;
         loadCards();
         activeTab = tabId;
+
         const contentArea = document.getElementById('contentArea');
         if (!contentArea) return;
 
-        const titles = { textbook: 'Учебник', practice: 'Практика', tests: 'Тесты' };
-        let html = `<h1>${titles[tabId]}</h1>`;
-        html += `<div class="cards-grid">`;
+        const titles = {
+            textbook: 'Учебник',
+            practice: 'Практика',
+            tests: 'Тесты'
+        };
+        const subtitles = {
+            textbook: 'Теоретические курсы, конспекты и учебные модули.',
+            practice: 'Практические задания с запуском Python-кода в браузере.',
+            tests: 'Проверочные тесты для оценки знаний.'
+        };
 
-        const cards = cardsByTab[tabId] || [];
-        cards.forEach(card => {
-            html += renderCard(card);
+        loadCardTemplate().then(() => {
+            let html = `
+                <div class="section-page-header">
+                    <div>
+                        <h1>${titles[tabId]}</h1>
+                        <p class="section-page-subtitle">${subtitles[tabId]}</p>
+                    </div>
+                </div>
+                <div class="cards-grid">
+            `;
+
+            const cards = cardsByTab[tabId] || [];
+            cards.forEach(card => {
+                html += renderCardHtml(card, tabId);
+            });
+
+            html += `
+                    <button type="button" class="add-card-button" data-tab="${tabId}" aria-label="Добавить карточку">
+                        <i class="ci-Add_Plus_Circle"></i>
+                        <span class="add-card-label">Добавить карточку</span>
+                    </button>
+                </div>
+            `;
+            contentArea.innerHTML = html;
         });
-
-        // Кнопка-карточка добавления
-        html += `<button class="add-card-button" data-tab="${tabId}" aria-label="Добавить карточку">
-                    <i class="ci-Add_Plus_Circle"></i>
-                </button>`;
-        html += `</div>`;
-        contentArea.innerHTML = html;
     };
-
-    // Модальное окно и формы
-    function showModal(id) {
-        document.getElementById(id)?.classList.add('active');
-    }
-    function hideModal(id) {
-        document.getElementById(id)?.classList.remove('active');
-    }
 
     function openCreateModal(tabId) {
         const modalContent = document.getElementById('createCardModalContent');
         if (!modalContent) return;
+
         if (!modalContent.dataset.loaded) {
             fetch('forms/mini-card/create_mc_form.html')
                 .then(res => res.text())
@@ -126,11 +235,13 @@
                     initFormHandlers();
                     showModal('createCardModal');
                 })
-                .catch(error => console.error("Error fetching HTML"))
+                .catch(error => console.error('Ошибка загрузки create_mc_form.html:', error));
         } else {
             const form = modalContent.querySelector('.create-card-form');
             if (form) {
-                form.querySelectorAll('input').forEach(inp => inp.value = '');
+                form.querySelectorAll('input').forEach(inp => {
+                    inp.value = '';
+                });
                 currentTags = [];
                 updateTagsUI();
             }
@@ -145,22 +256,21 @@
 
         const addTagBtn = document.getElementById('addTagBtn');
         const tagInput = document.getElementById('tagInput');
-        const tagsList = document.getElementById('tagsList');
-        const tagCounter = document.getElementById('tagCounter');
 
         if (addTagBtn && tagInput) {
-            addTagBtn.addEventListener('click', function() {
+            addTagBtn.addEventListener('click', () => {
                 const text = tagInput.value.trim();
                 if (text === '') return;
                 if (currentTags.length >= 5) {
-                    alert('Максимум 5 тегов');
+                    window.showNotification('Можно добавить максимум 5 тегов.', 'error');
                     return;
                 }
                 currentTags.push(text);
                 tagInput.value = '';
                 updateTagsUI();
             });
-            tagInput.addEventListener('keydown', function(e) {
+
+            tagInput.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
                     e.preventDefault();
                     addTagBtn.click();
@@ -170,19 +280,26 @@
 
         const createBtn = document.getElementById('createCardBtn');
         if (createBtn) {
-            createBtn.addEventListener('click', function() {
+            createBtn.addEventListener('click', () => {
                 const courseTitle = document.getElementById('courseTitle').value.trim();
                 const authorName = document.getElementById('authorName').value.trim();
+
                 if (courseTitle === '' || authorName === '') {
-                    alert('Заполните название курса и имя автора');
+                    window.showNotification('Заполните название курса и имя автора.', 'error');
                     return;
                 }
                 if (currentTags.length === 0) {
-                    alert('Добавьте хотя бы один тег');
+                    window.showNotification('Добавьте хотя бы один тег.', 'error');
                     return;
                 }
+
                 const tab = modalContent.dataset.tab || 'textbook';
-                createCard(tab, { courseTitle, authorName, tags: currentTags.slice() });
+                createCard(tab, {
+                    courseTitle,
+                    authorName,
+                    tags: currentTags.slice(),
+                    isFavorite: false
+                });
             });
         }
 
@@ -192,7 +309,7 @@
         }
         const overlay = document.getElementById('createCardModal');
         if (overlay) {
-            overlay.addEventListener('click', function(e) {
+            overlay.addEventListener('click', (e) => {
                 if (e.target === overlay) hideModal('createCardModal');
             });
         }
@@ -202,48 +319,53 @@
         const tagsList = document.getElementById('tagsList');
         const tagCounter = document.getElementById('tagCounter');
         if (!tagsList) return;
+
         tagsList.innerHTML = '';
         currentTags.forEach((tag, index) => {
             const chip = document.createElement('span');
             chip.className = 'tag-chip';
-            chip.innerHTML = `${escapeHtml(tag)} <button class="remove-tag" data-index="${index}">&times;</button>`;
+            chip.innerHTML = `${escapeHtml(tag)} <button type="button" class="remove-tag" data-index="${index}" aria-label="Удалить тег">&times;</button>`;
             tagsList.appendChild(chip);
         });
+
         tagsList.querySelectorAll('.remove-tag').forEach(btn => {
             btn.addEventListener('click', function() {
-                const idx = parseInt(this.dataset.index);
-                if (!isNaN(idx)) {
+                const idx = parseInt(this.dataset.index, 10);
+                if (!Number.isNaN(idx)) {
                     currentTags.splice(idx, 1);
                     updateTagsUI();
                 }
             });
         });
-        if (tagCounter) tagCounter.textContent = `${currentTags.length} / 5`;
+
+        if (tagCounter) {
+            tagCounter.textContent = `${currentTags.length} / 5`;
+        }
     }
-    // Модицифируем функцию создания карточки (генерируем уникальный ID)
+
     function createCard(tabId, data) {
         if (!cardsByTab[tabId]) cardsByTab[tabId] = [];
         const newCard = {
-            id: Date.now().toString(36) + Math.random().toString(36).substr(2, 5),
+            id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
             ...data
         };
         cardsByTab[tabId].push(newCard);
         saveCards();
         hideModal('createCardModal');
+
         if (activeTab === tabId) {
             window.renderCards(tabId);
         }
         if (window.showNotification) {
-            window.showNotification('Карточка создана!', 'success');
+            window.showNotification('Карточка успешно создана!', 'success');
         }
     }
 
-    // Инициализация обработчиков (после загрузки DOM)
-    document.addEventListener('DOMContentLoaded', function() {
-        // Загружаем шаблон карточки заранее
+    document.addEventListener('DOMContentLoaded', () => {
+        loadCards();
         loadCardTemplate();
 
-        document.addEventListener('click', function(e) {
+        document.addEventListener('click', (e) => {
             const addBtn = e.target.closest('.add-card-button');
             if (addBtn) {
                 e.preventDefault();
@@ -251,14 +373,5 @@
                 if (tab) openCreateModal(tab);
             }
         });
-
-        // Если активна одна из трёх вкладок – сразу показать карточки
-        const activeMenuItem = document.querySelector('.menu-item.active');
-        if (activeMenuItem) {
-            const tab = activeMenuItem.dataset.tab;
-            if (tab && ['textbook', 'practice', 'tests'].includes(tab)) {
-                window.renderCards(tab);
-            }
-        }
     });
 })();

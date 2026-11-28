@@ -1,24 +1,25 @@
 (function() {
-    // Получаем доступ к менеджеру карточек из create_mc.js
-    let cardManager = window.__cardManager;
+    'use strict';
+
+    const escapeHtml = (text) => window.AppUtils.escapeHtml(text);
+    const showModal = (id) => window.AppUtils.showModal(id);
+    const hideModal = (id) => window.AppUtils.hideModal(id);
 
     // Текущие данные для редактирования
     let editingCardId = null;
     let editingTab = null;
     let editTags = [];
     let originalData = null;
-    let isDirty = false;
 
-    // Функции для работы с модалками (используем те же, что в create_mc.js)
-    function showModal(id) {
-        document.getElementById(id)?.classList.add('active');
-    }
-    function hideModal(id) {
-        document.getElementById(id)?.classList.remove('active');
+    function getCardManager() {
+        return window.__cardManager;
     }
 
     // Открытие модалки редактирования
     function openEditModal(cardId, tabId) {
+        const cardManager = getCardManager();
+        if (!cardManager) return;
+
         const cards = cardManager.getCardsByTab(tabId);
         const card = cards.find(c => c.id === cardId);
         if (!card) return;
@@ -26,8 +27,7 @@
         editingCardId = cardId;
         editingTab = tabId;
         originalData = JSON.parse(JSON.stringify(card));
-        editTags = [...card.tags];
-        isDirty = false;
+        editTags = Array.isArray(card.tags) ? [...card.tags] : [];
 
         const modalContent = document.getElementById('editCardModalContent');
         if (!modalContent) return;
@@ -50,8 +50,10 @@
     }
 
     function fillEditForm(card) {
-        document.getElementById('editCourseTitle').value = card.courseTitle;
-        document.getElementById('editAuthorName').value = card.authorName;
+        const titleInput = document.getElementById('editCourseTitle');
+        const authorInput = document.getElementById('editAuthorName');
+        if (titleInput) titleInput.value = card.courseTitle;
+        if (authorInput) authorInput.value = card.authorName;
         updateEditTagsUI();
         checkChanges();
     }
@@ -63,14 +65,13 @@
         const addTagBtn = document.getElementById('editAddTagBtn');
         const tagInput = document.getElementById('editTagInput');
         const tagsList = document.getElementById('editTagsList');
-        const tagCounter = document.getElementById('editTagCounter');
 
         if (addTagBtn && tagInput) {
-            addTagBtn.addEventListener('click', function() {
+            addTagBtn.addEventListener('click', () => {
                 const text = tagInput.value.trim();
                 if (text === '') return;
                 if (editTags.length >= 5) {
-                    alert('Максимум 5 тегов');
+                    window.showNotification('Можно добавить максимум 5 тегов.', 'error');
                     return;
                 }
                 editTags.push(text);
@@ -78,7 +79,8 @@
                 updateEditTagsUI();
                 checkChanges();
             });
-            tagInput.addEventListener('keydown', function(e) {
+
+            tagInput.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
                     e.preventDefault();
                     addTagBtn.click();
@@ -86,64 +88,75 @@
             });
         }
 
-        // Отслеживаем изменения полей
-        document.getElementById('editCourseTitle').addEventListener('input', checkChanges);
-        document.getElementById('editAuthorName').addEventListener('input', checkChanges);
+        const titleInput = document.getElementById('editCourseTitle');
+        const authorInput = document.getElementById('editAuthorName');
+        if (titleInput) titleInput.addEventListener('input', checkChanges);
+        if (authorInput) authorInput.addEventListener('input', checkChanges);
 
-        // Кнопка сохранения
         const saveBtn = document.getElementById('saveCardBtn');
         if (saveBtn) {
-            saveBtn.addEventListener('click', function() {
-                saveCardChanges();
-            });
+            saveBtn.addEventListener('click', saveCardChanges);
         }
 
-        // Отмена
-        const cancelBtn = document.getElementById('cancelEditBtn');
+        const cancelBtn = modalContent.querySelector('#cancelEditBtn');
         if (cancelBtn) {
-            cancelBtn.addEventListener('click', function() {
-                hideModal('editCardModal');
+            cancelBtn.addEventListener('click', () => hideModal('editCardModal'));
+        }
+
+        const closeBtn = document.getElementById('editCardModalClose');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => hideModal('editCardModal'));
+        }
+
+        const overlay = document.getElementById('editCardModal');
+        if (overlay) {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) hideModal('editCardModal');
             });
         }
 
-        // Добавим обработчик для удаления тегов
-        tagsList.addEventListener('click', function(e) {
-            const removeBtn = e.target.closest('.remove-tag');
-            if (removeBtn) {
-                const idx = parseInt(removeBtn.dataset.index);
-                if (!isNaN(idx)) {
-                    editTags.splice(idx, 1);
-                    updateEditTagsUI();
-                    checkChanges();
+        if (tagsList) {
+            tagsList.addEventListener('click', (e) => {
+                const removeBtn = e.target.closest('.remove-tag');
+                if (removeBtn) {
+                    const idx = parseInt(removeBtn.dataset.index, 10);
+                    if (!Number.isNaN(idx)) {
+                        editTags.splice(idx, 1);
+                        updateEditTagsUI();
+                        checkChanges();
+                    }
                 }
-            }
-        });
+            });
+        }
     }
 
     function updateEditTagsUI() {
         const tagsList = document.getElementById('editTagsList');
         const tagCounter = document.getElementById('editTagCounter');
         if (!tagsList) return;
+
         tagsList.innerHTML = '';
         editTags.forEach((tag, index) => {
             const chip = document.createElement('span');
             chip.className = 'tag-chip';
-            chip.innerHTML = `${escapeHtml(tag)} <button class="remove-tag" data-index="${index}">&times;</button>`;
+            chip.innerHTML = `${escapeHtml(tag)} <button type="button" class="remove-tag" data-index="${index}" aria-label="Удалить тег">&times;</button>`;
             tagsList.appendChild(chip);
         });
-        if (tagCounter) tagCounter.textContent = `${editTags.length} / 5`;
+
+        if (tagCounter) {
+            tagCounter.textContent = `${editTags.length} / 5`;
+        }
     }
 
     function checkChanges() {
-        const courseTitle = document.getElementById('editCourseTitle').value.trim();
-        const authorName = document.getElementById('editAuthorName').value.trim();
+        if (!originalData) return;
+        const courseTitle = document.getElementById('editCourseTitle')?.value.trim() || '';
+        const authorName = document.getElementById('editAuthorName')?.value.trim() || '';
 
-        // Сравниваем с оригиналом
         const hasChanges = courseTitle !== originalData.courseTitle ||
-                           authorName !== originalData.authorName ||
-                           JSON.stringify(editTags) !== JSON.stringify(originalData.tags);
+            authorName !== originalData.authorName ||
+            JSON.stringify(editTags) !== JSON.stringify(originalData.tags);
 
-        isDirty = hasChanges;
         const saveBtn = document.getElementById('saveCardBtn');
         if (saveBtn) {
             saveBtn.disabled = !hasChanges;
@@ -151,22 +164,25 @@
     }
 
     function saveCardChanges() {
+        const cardManager = getCardManager();
+        if (!cardManager) return;
+
         const courseTitle = document.getElementById('editCourseTitle').value.trim();
         const authorName = document.getElementById('editAuthorName').value.trim();
 
         if (courseTitle === '' || authorName === '') {
-            alert('Заполните название курса и имя автора');
+            window.showNotification('Заполните название курса и имя автора.', 'error');
             return;
         }
         if (editTags.length === 0) {
-            alert('Добавьте хотя бы один тег');
+            window.showNotification('Добавьте хотя бы один тег.', 'error');
             return;
         }
 
         const updatedData = {
             id: editingCardId,
-            courseTitle: courseTitle,
-            authorName: authorName,
+            courseTitle,
+            authorName,
             tags: editTags.slice()
         };
 
@@ -209,54 +225,51 @@
         const cancelBtn = document.getElementById('cancelDeleteBtn');
 
         if (deleteBtn) {
-            deleteBtn.addEventListener('click', function() {
+            deleteBtn.addEventListener('click', () => {
+                const cardManager = getCardManager();
                 const cardId = modalContent.dataset.cardId;
                 const tab = modalContent.dataset.tab;
-                if (cardId && tab) {
+                if (cardManager && cardId && tab) {
                     cardManager.deleteCard(tab, cardId);
                     hideModal('deleteCardModal');
                     if (window.showNotification) {
-                        window.showNotification('Карточка удалена', 'error');
+                        window.showNotification('Карточка удалена.', 'error');
                     }
                 }
             });
         }
 
         if (cancelBtn) {
-            cancelBtn.addEventListener('click', function() {
+            cancelBtn.addEventListener('click', () => {
                 hideModal('deleteCardModal');
             });
         }
+    }
 
-        // Оверлей не должен закрывать окно (запрещаем)
-        const overlay = document.getElementById('deleteCardModal');
-        if (overlay) {
-            overlay.addEventListener('click', function(e) {
-                if (e.target === overlay) {
-                }
-            });
+    // Определяем раздел карточки (либо из data-card-tab, либо из активной вкладки меню)
+    function resolveCardTab(cardElement) {
+        if (cardElement && cardElement.dataset.cardTab) {
+            return cardElement.dataset.cardTab;
         }
+        const activeMenuItem = document.querySelector('.menu-item.active');
+        if (activeMenuItem) {
+            const tab = activeMenuItem.dataset.tab;
+            if (['textbook', 'practice', 'tests'].includes(tab)) {
+                return tab;
+            }
+        }
+        return null;
     }
 
-    // Вспомогательная функция
-    function escapeHtml(text) {
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
-    }
-
-    // Инициализация: обработчики кликов по кнопкам редактирования и удаления
-    document.addEventListener('DOMContentLoaded', function() {
-        // Делегирование событий на кнопки в карточках
-        document.addEventListener('click', function(e) {
-            // Редактирование
+    document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('click', (e) => {
             const editBtn = e.target.closest('.edit-button');
             if (editBtn) {
                 e.preventDefault();
                 const card = editBtn.closest('.card');
                 if (card) {
                     const cardId = card.dataset.cardId;
-                    const tab = getActiveTab();
+                    const tab = resolveCardTab(card);
                     if (cardId && tab) {
                         openEditModal(cardId, tab);
                     }
@@ -264,36 +277,21 @@
                 return;
             }
 
-            // Удаление
             const deleteBtn = e.target.closest('.delete-button');
             if (deleteBtn) {
                 e.preventDefault();
                 const card = deleteBtn.closest('.card');
                 if (card) {
                     const cardId = card.dataset.cardId;
-                    const tab = getActiveTab();
+                    const tab = resolveCardTab(card);
                     if (cardId && tab) {
                         openDeleteModal(cardId, tab);
                     }
                 }
-                return;
             }
         });
-
-        // Определяем активную вкладку
-        function getActiveTab() {
-            const activeMenuItem = document.querySelector('.menu-item.active');
-            if (activeMenuItem) {
-                const tab = activeMenuItem.dataset.tab;
-                if (['textbook', 'practice', 'tests'].includes(tab)) {
-                    return tab;
-                }
-            }
-            return null;
-        }
     });
 
-    // Экспортируем функции для использования извне
     window.__editCard = {
         openEditModal,
         openDeleteModal

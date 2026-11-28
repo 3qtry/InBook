@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
+    'use strict';
+
+    const USER_STORAGE_KEY = 'infbook_user';
 
     // Элементы
     const authBtn = document.getElementById('authBtn');
@@ -9,15 +12,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Состояние пользователя
     let isLoggedIn = false;
-    let currentUser = null;  // { login, password, email }
+    let currentUser = null; // { login, password, email }
 
-    // Работа с пользователем
+    function loadStoredUser() {
+        try {
+            const stored = localStorage.getItem(USER_STORAGE_KEY);
+            if (stored) {
+                const parsed = JSON.parse(stored);
+                if (parsed && parsed.login) {
+                    currentUser = parsed;
+                    isLoggedIn = true;
+                }
+            }
+        } catch (err) {
+            console.warn('Ошибка чтения профиля из localStorage:', err);
+        }
+    }
+
+    function saveStoredUser() {
+        try {
+            if (isLoggedIn && currentUser) {
+                localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(currentUser));
+            } else {
+                localStorage.removeItem(USER_STORAGE_KEY);
+            }
+        } catch (err) {
+            console.warn('Ошибка сохранения профиля в localStorage:', err);
+        }
+    }
+
     function getUserData() {
         return currentUser ? { ...currentUser } : null;
     }
+
     function updateUserData(newData) {
         if (currentUser) {
             Object.assign(currentUser, newData);
+            saveStoredUser();
         }
     }
 
@@ -34,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
             })
             .catch(error => {
                 console.error('Ошибка загрузки login_form.html:', error);
-                loginModalContent.innerHTML = '<p style="color:red;">Не удалось загрузить форму входа. Попробуйте позже.</p>';
+                loginModalContent.innerHTML = '<div class="profile-error"><p>Не удалось загрузить форму входа. Попробуйте позже.</p></div>';
             });
     }
 
@@ -54,40 +85,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (login && password) {
                 currentUser = {
-                    login: login,
-                    password: password,
-                    email: login + '@example.com'
+                    login,
+                    password,
+                    email: `${login}@example.com`
                 };
                 isLoggedIn = true;
+                saveStoredUser();
                 updateAuthButton();
                 closeLoginModal();
                 window.switchTab('home');
-                // Приветственное уведомление
-                showNotification(`Добро пожаловать, ${login}!`, 'success');
+                window.showNotification(`Добро пожаловать, ${login}!`, 'success');
             } else {
-                alert('Пожалуйста, заполните оба поля.');
+                window.showNotification('Пожалуйста, заполните оба поля.', 'error');
             }
         });
     }
 
-    // Открытие/закрытие модалки входа
     function openLoginModal() {
-        loginModal.classList.add('active');
+        window.AppUtils.showModal('loginModal');
         loadLoginForm();
     }
+
     function closeLoginModal() {
-        loginModal.classList.remove('active');
+        window.AppUtils.hideModal('loginModal');
     }
 
-    // Обновление кнопки авторизации
     function updateAuthButton() {
+        if (!authBtn) return;
         authBtn.textContent = (isLoggedIn && currentUser) ? 'Личный кабинет' : 'Вход';
     }
 
     // Рендер страницы личного кабинета
     function renderProfile() {
         document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('active'));
-        contentArea.innerHTML = `<div id="profileContainer"></div>`;
+        if (typeof window.closeMobileNav === 'function') {
+            window.closeMobileNav();
+        }
+        contentArea.innerHTML = '<div id="profileContainer"></div>';
 
         if (window.initProfileMenu) {
             window.initProfileMenu('profileContainer');
@@ -96,17 +130,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Выход
+    // Выход из профиля
     function handleLogout() {
         isLoggedIn = false;
         currentUser = null;
+        saveStoredUser();
         updateAuthButton();
         window.switchTab('home');
-        //Уведомление о выходе из ЛК
-        showNotification('Вы вышли из системы.', 'error');
+        window.showNotification('Вы вышли из системы.', 'error');
     }
 
-    // Обработчик клика по кнопке "Вход"/"Личный кабинет"
     function handleAuthClick() {
         if (isLoggedIn && currentUser) {
             renderProfile();
@@ -116,23 +149,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Инициализация
+    loadStoredUser();
     updateAuthButton();
-    authBtn.addEventListener('click', handleAuthClick);
-    loginModalClose.addEventListener('click', closeLoginModal);
-    loginModal.addEventListener('click', (e) => {
-        if (e.target === loginModal) closeLoginModal();
-    });
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && loginModal.classList.contains('active')) closeLoginModal();
-    });
-    setTimeout(updateAuthButton, 50);
 
-    // Экспорт для profile_menu.js
+    if (authBtn) authBtn.addEventListener('click', handleAuthClick);
+    if (loginModalClose) loginModalClose.addEventListener('click', closeLoginModal);
+    if (loginModal) {
+        loginModal.addEventListener('click', (e) => {
+            if (e.target === loginModal) closeLoginModal();
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && loginModal && loginModal.classList.contains('active')) {
+            closeLoginModal();
+        }
+    });
+
+    // Экспорт для profile_menu.js и главной страницы
     window.__profile = {
         isLoggedIn: () => isLoggedIn,
-        getUserData: getUserData,
-        updateUserData: updateUserData,
+        getUserData,
+        updateUserData,
         logout: handleLogout,
-        renderProfile: renderProfile
+        renderProfile
     };
 });

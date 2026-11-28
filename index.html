@@ -3,103 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ваше приложение</title>
-    <!-- Все стили -->
+    <title>InfBook — Образовательная платформа</title>
+    <!-- Основные стили -->
     <link rel="stylesheet" href="assets/css/main_styles.css">
     <link rel="stylesheet" href="assets/css/mini-card/content_mc.css">
 </head>
 <body>
     <div class="app-container">
-        <!-- Шапка (верхняя панель) -->
+        <!-- Верхняя шапка с навигацией и бургер-меню -->
         <header class="header">
-            <div class="header-left">
-                <a href="#" class="site-title" id="homeLink">InfBook</a>
-            </div>
-            <div class="header-right">
-                <button class="btn-icon" id="themeToggle" aria-label="Сменить тему">
-                    <i class="ci-Sun"></i>
-                </button>
-                <button class="btn-icon" id="infoBtn" aria-label="Информация">
-                    <i class="ci-Info"></i>
-                </button>
-                <button class="btn-primary" id="authBtn">Вход
-                </button>
+            <div class="header-inner">
+                <div class="header-left">
+                    <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+                        <i class="ci-Hamburger_MD"></i>
+                    </button>
+                    <a href="#" class="site-title" id="homeLink">
+                        <i class="ci-Book"></i>
+                        <span>InfBook</span>
+                    </a>
+                </div>
+
+                <nav class="header-nav" id="headerNav" aria-label="Основная навигация">
+                    <ul class="menu">
+                        <li class="menu-item active" data-tab="home"><i class="ci-House_02"></i> Главная</li>
+                        <li class="menu-item" data-tab="textbook"><i class="ci-Book"></i> Учебник</li>
+                        <li class="menu-item" data-tab="practice"><i class="ci-Notebook"></i> Практика</li>
+                        <li class="menu-item" data-tab="tests"><i class="ci-Chart_Bar_Horizontal_01"></i> Тесты</li>
+                        <li class="menu-item" data-tab="collections"><i class="ci-Folders"></i> Подборки</li>
+                        <li class="menu-item" data-tab="articles"><i class="ci-More_Grid_Big"></i> Статьи</li>
+                    </ul>
+                </nav>
+
+                <div class="header-right">
+                    <button type="button" class="btn-icon" id="themeToggle" aria-label="Сменить тему">
+                        <i class="ci-Sun"></i>
+                    </button>
+                    <button type="button" class="btn-icon" id="infoBtn" aria-label="О платформе">
+                        <i class="ci-Info"></i>
+                    </button>
+                    <button type="button" class="btn-primary" id="authBtn">Вход</button>
+                </div>
             </div>
         </header>
 
-        <!-- Основная часть: боковое меню + контент -->
+        <!-- Основная рабочая область -->
         <main class="main-layout">
-            <nav class="sidebar">
-                <ul class="menu">
-                    <li class="menu-item active" data-tab="home"><i class="ci-House_02"></i> Главная</li>
-                    <li class="menu-item" data-tab="textbook"><i class="ci-Book"></i> Учебник</li>
-                    <li class="menu-item" data-tab="practice"><i class="ci-Notebook"></i> Практика</li>
-                    <li class="menu-item" data-tab="tests"><i class="ci-Chart_Bar_Horizontal_01"></i> Тесты</li>
-                    <li class="menu-item" data-tab="collections"><i class="ci-Folders"></i> Подборки</li>
-                    <li class="menu-item" data-tab="articles"><i class="ci-More_Grid_Big"></i> Статьи</li>
-                </ul>
-            </nav>
-
             <section class="content" id="contentArea">
-                <!-- Содержимое будет меняться при выборе вкладок -->
-                <h1>Главная</h1>
-                <p>Добро пожаловать на главную страницу.</p>
+                <!-- Контент динамически отрисовывается при переключении вкладок -->
             </section>
         </main>
     </div>
 
-    <!-- Модальное окно (инфо) -->
+    <!-- Модальное окно (О сайте) -->
     <div class="modal-overlay" id="infoModal">
         <div class="modal-window">
-            <button class="modal-close" id="infoModalClose">
+            <button type="button" class="modal-close" id="infoModalClose" aria-label="Закрыть">
                 <i class="ci-Close_MD"></i>
             </button>
-            <h2>О сайте</h2>
-            <p>Здесь будет информация о вашем проекте, его целях и возможностях.</p>
-            <p>Версия 1.0</p>
+            <h2>О платформе InfBook</h2>
+            <p>InfBook — интерактивная образовательная платформа с учебными материалами, практическими задачами, тестами и встроенным Python-редактором в браузере.</p>
+            <p>Версия 1.1</p>
         </div>
     </div>
 
-    <!-- Модальное окно (вход) -->
+    <!-- Модальное окно (Вход) -->
     <div class="modal-overlay" id="loginModal">
         <div class="modal-window">
-            <button class="modal-close" id="loginModalClose">
+            <button type="button" class="modal-close" id="loginModalClose" aria-label="Закрыть">
                 <i class="ci-Close_MD"></i>
             </button>
-            <div id="loginModalContent">
-                <!-- Контент будет динамически меняться в JS -->
-            </div>
+            <div id="loginModalContent"></div>
         </div>
     </div>
 
-    <!-- Модальное окно (создание карточки) -->
+    <!-- Модальное окно (Создание карточки) -->
     <div class="modal-overlay" id="createCardModal">
         <div class="modal-window">
-            <button class="modal-close" id="createCardModalClose">
+            <button type="button" class="modal-close" id="createCardModalClose" aria-label="Закрыть">
                 <i class="ci-Close_MD"></i>
             </button>
-            <div id="createCardModalContent">
-                <!-- Сюда подгрузится форма -->
-            </div>
+            <div id="createCardModalContent"></div>
         </div>
     </div>
 
-    <!-- Модальное окно редактирования -->
+    <!-- Модальное окно (Редактирование карточки) -->
     <div class="modal-overlay" id="editCardModal">
         <div class="modal-window">
-            <button class="modal-close" id="editCardModalClose"></button>
-            <div id="editCardModalContent">
-                <!-- Сюда подгрузится форма -->
-            </div>
+            <button type="button" class="modal-close" id="editCardModalClose" aria-label="Закрыть">
+                <i class="ci-Close_MD"></i>
+            </button>
+            <div id="editCardModalContent"></div>
         </div>
     </div>
 
-    <!-- Модальное окно удаления -->
+    <!-- Модальное окно (Удаление карточки) -->
     <div class="modal-overlay" id="deleteCardModal">
         <div class="modal-window">
-            <div id="deleteCardModalContent">
-                <!-- Сюда подгрузится форма -->
-            </div>
+            <div id="deleteCardModalContent"></div>
         </div>
     </div>
 

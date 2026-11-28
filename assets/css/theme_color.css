@@ -1,43 +1,107 @@
-/* Переменные (светлая / тёмная тема) */
+/* ==========================================================================
+   Дизайн-токены (CSS-переменные: светлая и тёмная темы)
+   ========================================================================== */
 :root {
+    /* Фоны и поверхности */
     --bg-primary: #F8F9FA;
-    --bg-secondary: #f1f1f1;
-    --text-primary: #212529;
-    --text-secondary: #495057;
-    --text-third: #f1f1f1;
-    --border-color: #dee2e6;
+    --bg-secondary: #F1F3F5;
+    --bg-surface: #FFFFFF;
+    --bg-hero: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(124, 58, 237, 0.05) 100%);
+
+    /* Текст */
+    --text-primary: #1E293B;
+    --text-secondary: #475569;
+    --text-third: #F8FAFC;
+    --placeholder-color: #94A3B8;
+
+    /* Границы и акценты */
+    --border-color: #E2E8F0;
     --accent-color: #4F46E5;
     --accent-hover: #4338CA;
-    --radius: 8px;
-    --header-height: 50px;
-    --sidebar-width: 260px;
-    --transition: 0.2s ease;
+    --accent-disabled: #A5B4FC;
+    --accent-soft: rgba(79, 70, 229, 0.12);
+    --menu-hover-color: rgba(79, 70, 229, 0.1);
     --tag-color: #4F46E5;
-    --placeholder-color: #8e959c;
-    --menu-hover-color: rgba(78, 70, 229, 0.15);
-    --btn-editor-code: #e4e4e4;
+
+    /* Статусы и семантические цвета */
+    --danger-color: #B83636;
+    --danger-hover: #992B2B;
+    --danger-soft: rgba(184, 54, 54, 0.12);
+    --danger-icon-light: #FC7E7E;
+    --warning-color: #F59E0B;
+
+    /* Тост-уведомления */
+    --toast-success-bg: #D4EDDA;
+    --toast-success-text: #155724;
+    --toast-success-border: #28A745;
+    --toast-error-bg: #F8D7DA;
+    --toast-error-text: #721C24;
+    --toast-error-border: #DC3545;
+
+    /* Кнопки и тени */
+    --btn-editor-code: #E2E8F0;
+    --shadow-sm: 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 12px 32px -4px rgba(15, 23, 42, 0.14);
+
+    /* Геометрия и анимации */
+    --radius: 8px;
+    --radius-lg: 16px;
+    --header-height: 64px;
+    --container-max-width: 1280px;
+    --transition: 0.2s ease;
 }
 
 [data-theme="dark"] {
-    --bg-primary: #1e1e2f;
-    --bg-secondary: #2a2a3d;
-    --text-primary: #e9ecef;
-    --text-secondary: #ced4da;
-    --text-third: #f1f1f1;
-    --border-color: #52525f;
-    --accent-color: #4F46E5;
-    --radius: 8px;
-    --header-height: 50px;
-    --sidebar-width: 260px;
-    --transition: 0.2s ease;
-    --tag-color: #a09ce7;
-    --placeholder-color: #bcc2c7;
+    /* Фоны и поверхности */
+    --bg-primary: #181826;
+    --bg-secondary: #232336;
+    --bg-surface: #1F1F30;
+    --bg-hero: linear-gradient(135deg, rgba(99, 102, 241, 0.18) 0%, rgba(139, 92, 246, 0.08) 100%);
+
+    /* Текст */
+    --text-primary: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-third: #F8FAFC;
+    --placeholder-color: #94A3B8;
+
+    /* Границы и акценты */
+    --border-color: #383852;
+    --accent-color: #6366F1;
+    --accent-hover: #4F46E5;
+    --accent-disabled: #474973;
+    --accent-soft: rgba(160, 156, 231, 0.15);
     --menu-hover-color: rgba(160, 156, 231, 0.15);
-    --btn-editor-code: #3e3f50;
+    --tag-color: #A5B4FC;
+
+    /* Статусы и семантические цвета */
+    --danger-color: #D94646;
+    --danger-hover: #B83636;
+    --danger-soft: rgba(217, 70, 70, 0.18);
+    --danger-icon-light: #FCA5A5;
+    --warning-color: #FBBF24;
+
+    /* Тост-уведомления */
+    --toast-success-bg: #1E3A2A;
+    --toast-success-text: #B7E4C7;
+    --toast-success-border: #2D6A4F;
+    --toast-error-bg: #3A1E1E;
+    --toast-error-text: #F5C6CB;
+    --toast-error-border: #A71D2A;
+
+    /* Кнопки и тени */
+    --btn-editor-code: #34354A;
+    --shadow-sm: 0 4px 12px -2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 8px 20px -4px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 12px 32px -4px rgba(0, 0, 0, 0.5);
 }
 
-/* Общие сбросы */
-* {
+/* ==========================================================================
+   Базовый сброс и утилитарные классы
+   ========================================================================== */
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -48,11 +112,17 @@ body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.5;
-    transition: color var(--transition);
+    transition: background-color var(--transition), color var(--transition);
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
 .app-container {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+}
+
+.is-hidden {
+    display: none !important;
 }

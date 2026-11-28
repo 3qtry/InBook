@@ -1,7 +1,7 @@
 <div class="profile-layout">
     <div class="profile-header">
         <h1>Личный кабинет</h1>
-        <nav class="profile-menu">
+        <nav class="profile-menu" aria-label="Меню профиля">
             <ul>
                 <li class="profile-menu-item active" data-tab="profile">Профиль</li>
                 <li class="profile-menu-item" data-tab="courses">Мои курсы</li>
@@ -16,30 +16,30 @@
             <div class="profile-edit-form">
                 <!-- Поле "Логин" -->
                 <div class="profile-field-group">
-                    <label>Логин</label>
+                    <label for="editLogin">Логин</label>
                     <span class="profile-field-value" id="displayLogin"></span>
-                    <input type="text" id="editLogin" style="display:none;">
+                    <input type="text" id="editLogin" class="is-hidden">
                 </div>
 
                 <!-- Поле "Email" -->
                 <div class="profile-field-group">
-                    <label>Email</label>
+                    <label for="editEmail">Email</label>
                     <span class="profile-field-value" id="displayEmail"></span>
-                    <input type="email" id="editEmail" style="display:none;">
+                    <input type="email" id="editEmail" class="is-hidden">
                 </div>
 
                 <!-- Блок с паролями (появляется в режиме редактирования) -->
-                <div id="passwordEditBlock" style="display:none;">
+                <div id="passwordEditBlock" class="password-edit-block is-hidden">
                     <div class="profile-field-group">
-                        <label>Старый пароль</label>
+                        <label for="editOldPassword">Старый пароль</label>
                         <input type="password" id="editOldPassword">
                     </div>
                     <div class="profile-field-group">
-                        <label>Новый пароль</label>
+                        <label for="editNewPassword">Новый пароль</label>
                         <input type="password" id="editNewPassword">
                     </div>
                     <div class="profile-field-group">
-                        <label>Подтверждение</label>
+                        <label for="editNewPasswordConfirm">Подтверждение</label>
                         <input type="password" id="editNewPasswordConfirm">
                     </div>
                 </div>
@@ -47,25 +47,25 @@
                 <!-- Кнопки действий -->
                 <div class="profile-actions">
                     <div class="profile-actions-left">
-                        <button class="btn-primary" id="editProfileBtn">Редактировать профиль</button>
-                        <button class="btn-primary" id="saveProfileBtn" style="display:none;">Сохранить изменения</button>
-                        <button class="btn-cancel" id="cancelEditBtn" style="display:none;">Отмена</button>
+                        <button type="button" class="btn-primary" id="editProfileBtn">Редактировать профиль</button>
+                        <button type="button" class="btn-primary is-hidden" id="saveProfileBtn">Сохранить изменения</button>
+                        <button type="button" class="btn-cancel is-hidden" id="cancelEditBtn">Отмена</button>
                     </div>
                     <div class="profile-actions-right">
-                        <button class="btn-primary btn-logout" id="logoutBtn">Выйти</button>
+                        <button type="button" class="btn-primary btn-logout" id="logoutBtn">Выйти</button>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Вкладка "Мои курсы" -->
-        <div id="coursesTab" class="profile-tab" style="display:none;">
-            <p>Скоро здесь будут курсы</p>
+        <div id="coursesTab" class="profile-tab is-hidden">
+            <p>Скоро здесь появятся ваши избранные курсы и материалы.</p>
         </div>
 
         <!-- Вкладка "Достижения" -->
-        <div id="achievementsTab" class="profile-tab" style="display:none;">
-            <p>Скоро здесь будут достижения</p>
+        <div id="achievementsTab" class="profile-tab is-hidden">
+            <p>Скоро здесь появятся ваши учебные достижения.</p>
         </div>
     </div>
 </div>

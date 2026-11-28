@@ -1,34 +1,34 @@
-/* === Страница карточки === */
+/* ==========================================================================
+   Детальная страница карточки (.mc-content-page)
+   ========================================================================== */
 .mc-content-page {
     display: flex;
     flex-direction: column;
     width: 100%;
+    gap: 24px;
 }
 
 .mc-content-header {
     display: flex;
     align-items: center;
-    position: relative;
-    margin-bottom: 24px;
-    min-height: 40px;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .mc-back-button {
-    position: absolute;
-    left: 0;
-    top: 0;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 40px;
     height: 40px;
-    background: var(--bg-secondary);
+    background: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
     cursor: pointer;
     color: var(--text-secondary);
-    font-size: 24px;
-    transition: all var(--transition);
+    font-size: 22px;
+    transition: background-color var(--transition), color var(--transition), border-color var(--transition);
     flex-shrink: 0;
 }
 
@@ -39,29 +39,29 @@
 }
 
 .mc-content-title {
-    font-family: 'Inter', sans-serif;
     font-weight: 700;
-    font-size: 28px;
-    line-height: 130%;
+    font-size: 26px;
+    line-height: 1.3;
     color: var(--text-primary);
     margin: 0;
     letter-spacing: -0.02em;
-    text-align: center;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    white-space: nowrap;
+    word-break: break-word;
 }
 
 .mc-content-body {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 20px;
 }
 
 .mc-content-body p {
     color: var(--text-secondary);
     font-size: 16px;
     line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .mc-content-title {
+        font-size: 20px;
+    }
 }

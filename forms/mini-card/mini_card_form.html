@@ -1,17 +1,17 @@
-<div class="card" data-card-id="${cardId}">
+<div class="card" data-card-id="${cardId}" data-card-tab="${cardTab}">
     <div class="card-header">
         <div class="title-author-group">
             <div class="course-title">${courseTitle}</div>
             <div class="author-name">${authorName}</div>
         </div>
         <div class="card-actions">
-            <button class="wishlist-button" aria-label="Добавить в избранное">
-                <i class="ci-Heart_01"></i>
+            <button type="button" class="wishlist-button ${favoriteClass}" aria-label="Добавить в избранное">
+                <i class="ci-Heart_01 ${favoriteClass}"></i>
             </button>
-            <button class="edit-button" aria-label="Редактировать карточку">
+            <button type="button" class="edit-button" aria-label="Редактировать карточку">
                 <i class="ci-Edit_Pencil_01"></i>
             </button>
-            <button class="delete-button" aria-label="Удалить карточку">
+            <button type="button" class="delete-button" aria-label="Удалить карточку">
                 <i class="ci-Trash_Full"></i>
             </button>
         </div>

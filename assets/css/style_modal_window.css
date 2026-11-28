@@ -1,14 +1,17 @@
-/* Модальные окна */
+/* ==========================================================================
+   Модальные окна и форма авторизации
+   ========================================================================== */
 .modal-overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.4);
+    background-color: rgba(0, 0, 0, 0.45);
     backdrop-filter: blur(3px);
     align-items: center;
     justify-content: center;
+    padding: 16px;
     z-index: 1000;
-    animation: fadeIn 0.25s ease;
+    animation: fadeIn 0.2s ease;
 }
 
 .modal-overlay.active {
@@ -16,13 +19,16 @@
 }
 
 .modal-window {
-    background-color: var(--bg-primary);
+    background-color: var(--bg-surface);
     color: var(--text-primary);
+    border: 1px solid var(--border-color);
     max-width: 500px;
-    width: 90%;
-    padding: 30px 35px;
-    border-radius: 12px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px 30px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
     position: relative;
     transition: background-color var(--transition), color var(--transition);
 }
@@ -30,13 +36,14 @@
 .modal-close {
     position: absolute;
     top: 16px;
-    right: 20px;
+    right: 18px;
     background: transparent;
     border: none;
     font-size: 22px;
     color: var(--text-secondary);
     cursor: pointer;
     padding: 4px;
+    line-height: 1;
     transition: color var(--transition);
 }
 
@@ -46,7 +53,8 @@
 
 .modal-window h2 {
     margin-bottom: 16px;
-    font-weight: 600;
+    font-weight: 700;
+    padding-right: 28px;
 }
 
 .modal-window p {
@@ -54,23 +62,29 @@
     margin-bottom: 8px;
 }
 
-/* Форма входа (пересекающиеся с .field-group) */
+/* Форма входа */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+}
+
 .login-form .field-group {
     display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 14px;
+    flex-direction: column;
+    gap: 6px;
 }
+
 .login-form .field-group label {
-    min-width: 130px;
-    font-weight: 500;
+    font-weight: 600;
+    font-size: 13px;
     color: var(--text-secondary);
-    flex-shrink: 0;
 }
+
 .login-form .field-group input {
-    width: 300px;
-    max-width: 100%;
-    padding: 8px 12px;
+    width: 100%;
+    padding: 11px 14px;
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
     background-color: var(--bg-primary);
@@ -80,23 +94,31 @@
 }
 
 .login-form .field-group input::placeholder {
-    color: var(--placeholder-color)
+    color: var(--placeholder-color);
 }
 
 .login-form .field-group input:focus {
     outline: none;
     border-color: var(--accent-color);
 }
+
 .login-form .btn-primary {
-    align-self: flex-start;
-    padding: 10px 28px;
+    width: 100%;
+    padding: 12px 24px;
+    margin-top: 4px;
 }
 
-/* Анимации */
+@media (max-width: 480px) {
+    .modal-window {
+        padding: 22px 18px;
+    }
+}
+
+/* Анимация появления */
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: scale(0.96);
+        transform: scale(0.97);
     }
     to {
         opacity: 1;

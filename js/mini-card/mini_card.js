@@ -1,110 +1,121 @@
-// Инициализация обработчиков
-function initCardHandlers() {
-    // Обработчик кликов по кнопкам wishlist-button
-    document.addEventListener('click', function(e) {
-        // Ищем ближайшую кнопку с классом .wishlist-button
-        const wishlistBtn = e.target.closest('.wishlist-button');
-        if (!wishlistBtn) return;
+(function() {
+    'use strict';
 
-        // Находим иконку внутри кнопки
-        const icon = wishlistBtn.querySelector('i');
-        if (!icon) return;
+    // Предыдущая вкладка для возврата со страницы карточки
+    let previousTab = 'home';
 
-        // Переключаем класс active у иконки и у кнопки
-        icon.classList.toggle('active');
-        wishlistBtn.classList.toggle('active');
-    });
+    function initCardHandlers() {
+        // Обработчик кликов по кнопкам «В избранное» (.wishlist-button) с сохранением в localStorage
+        document.addEventListener('click', (e) => {
+            const wishlistBtn = e.target.closest('.wishlist-button');
+            if (!wishlistBtn) return;
 
-    // Обработчик кликов по карточкам (делегирование событий)
-    document.addEventListener('click', function(e) {
-        // Исключаем клики по кнопкам действий
-        if (e.target.closest('.wishlist-button') || 
-            e.target.closest('.edit-button') || 
-            e.target.closest('.delete-button') ||
-            e.target.closest('.add-card-button') ||
-            e.target.closest('.modal') ||
-            e.target.closest('.modal-overlay')) {
-            return;
-        }
+            e.preventDefault();
+            e.stopPropagation();
 
-        const card = e.target.closest('.card');
-        if (!card) return;
+            const card = wishlistBtn.closest('.card');
+            const icon = wishlistBtn.querySelector('i');
+            const cardId = card ? card.dataset.cardId : '';
+            const cardTab = card ? card.dataset.cardTab : '';
 
-        // Получаем название карточки
-        const title = card.querySelector('.course-title');
-        if (!title) return;
+            if (cardId && window.__cardManager && typeof window.__cardManager.toggleFavorite === 'function') {
+                const isFav = window.__cardManager.toggleFavorite(cardTab, cardId);
+                wishlistBtn.classList.toggle('active', isFav);
+                if (icon) icon.classList.toggle('active', isFav);
 
-        const cardTitle = title.textContent.trim();
-        const cardId = card.dataset.cardId || '';
+                // Если мы на главной странице, обновляем дашборд, чтобы список избранного сразу обновился
+                const activeMenuItem = document.querySelector('.menu-item.active');
+                if (activeMenuItem && activeMenuItem.dataset.tab === 'home' && window.AppUtils) {
+                    window.AppUtils.renderHomeDashboard();
+                }
+            } else {
+                wishlistBtn.classList.toggle('active');
+                if (icon) icon.classList.toggle('active');
+            }
+        });
 
-        // Открываем страницу карточки
-        openCardPage(cardTitle, cardId);
-    });
+        // Обработчик кликов по самим карточкам (открытие страницы карточки)
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.wishlist-button') ||
+                e.target.closest('.edit-button') ||
+                e.target.closest('.delete-button') ||
+                e.target.closest('.add-card-button') ||
+                e.target.closest('.modal') ||
+                e.target.closest('.modal-overlay')) {
+                return;
+            }
 
-    // Обработчик кнопки "назад"
-    document.addEventListener('click', function(e) {
-        const backBtn = e.target.closest('#mcBackBtn');
-        if (!backBtn) return;
+            const card = e.target.closest('.card');
+            if (!card) return;
 
-        e.preventDefault();
-        closeCardPage();
-    });
-}
+            const title = card.querySelector('.course-title');
+            if (!title) return;
 
-// Инициализируем при загрузке DOM
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCardHandlers);
-} else {
-    initCardHandlers();
-}
+            const cardTitle = title.textContent.trim();
+            const cardId = card.dataset.cardId || '';
 
-// Предыдущая вкладка для возврата
-let previousTab = 'home';
+            openCardPage(cardTitle, cardId);
+        });
 
-// Открыть страницу карточки
-function openCardPage(title, cardId) {
-    // Сохраняем текущую вкладку
-    const activeTab = document.querySelector('.menu-item.active');
-    if (activeTab) {
-        previousTab = activeTab.dataset.tab;
+        // Обработчик кнопки «Назад» на странице карточки
+        document.addEventListener('click', (e) => {
+            const backBtn = e.target.closest('#mcBackBtn');
+            if (!backBtn) return;
+
+            e.preventDefault();
+            closeCardPage();
+        });
     }
 
-    const contentArea = document.getElementById('contentArea');
-    if (!contentArea) return;
+    function openCardPage(title) {
+        const activeTab = document.querySelector('.menu-item.active');
+        if (activeTab) {
+            previousTab = activeTab.dataset.tab;
+        }
 
-    // Загружаем контент
-    fetch('forms/mini-card/content_mc.html')
-        .then(response => response.text())
-        .then(html => {
-            contentArea.innerHTML = html;
-            
-            // Устанавливаем заголовок
-            const titleElement = document.getElementById('mcContentTitle');
-            if (titleElement) {
-                titleElement.textContent = title;
-            }
+        const contentArea = document.getElementById('contentArea');
+        if (!contentArea) return;
 
-            loadCodeEditor();
-        });
-}
+        fetch('forms/mini-card/content_mc.html')
+            .then(response => response.text())
+            .then(html => {
+                contentArea.innerHTML = html;
 
-// Загружаем редактор кода
-function loadCodeEditor() {
-    const placeholder = document.getElementById('codeEditorPlaceholder');
-    if (!placeholder) return;
+                const titleElement = document.getElementById('mcContentTitle');
+                if (titleElement) {
+                    titleElement.textContent = title;
+                }
 
-    fetch('forms/mini-card/code_editor_form.html')
-        .then(response => response.text())
-        .then(html => {
-            placeholder.innerHTML = html;
-            // Инициализируем логику редактора
-            if (window.initCodeEditor) {
-                window.initCodeEditor();
-            }
-        });
-}
+                loadCodeEditor();
+            })
+            .catch(err => {
+                console.error('Ошибка загрузки страницы карточки:', err);
+                window.showNotification('Не удалось открыть карточку', 'error');
+            });
+    }
 
-// Закрыть страницу карточки (вернуться назад)
-function closeCardPage() {
-    window.switchTab(previousTab);
-}
+    function loadCodeEditor() {
+        const placeholder = document.getElementById('codeEditorPlaceholder');
+        if (!placeholder) return;
+
+        fetch('forms/mini-card/code_editor_form.html')
+            .then(response => response.text())
+            .then(html => {
+                placeholder.innerHTML = html;
+                if (window.initCodeEditor) {
+                    window.initCodeEditor();
+                }
+            })
+            .catch(err => console.error('Ошибка загрузки редактора кода:', err));
+    }
+
+    function closeCardPage() {
+        window.switchTab(previousTab);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCardHandlers);
+    } else {
+        initCardHandlers();
+    }
+})();
