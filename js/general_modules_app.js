@@ -87,27 +87,17 @@
         }
     ];
 
-    const MASCOT_QUOTES = [
-        'Совет дня: нажми Ctrl+Enter в редакторе карточки, чтобы мгновенно запустить Python-код!',
-        'Знаешь ли ты? Весь Python-код в InfBook выполняется прямо в браузере через WebAssembly!',
-        'Создавай свои карточки с тегами и собирай личную базу знаний по программированию.',
-        'Нажми на сердечко у любой карточки, чтобы закрепить её в Избранном на главной!'
-    ];
-
     let activeSnippetIndex = 0;
-    let mascotQuoteIndex = 0;
     let typingTimer = null;
 
     /**
-     * Инициализация интерактива на главной странице (маскот + демо-терминал)
+     * Инициализация интерактива на главной странице (демо-терминал)
      */
     function initHomeInteractive() {
         const codePre = document.getElementById('heroDemoCode');
         const outputPre = document.getElementById('heroDemoOutput');
         const runDemoBtn = document.getElementById('heroRunDemoBtn');
         const tabBtns = document.querySelectorAll('[data-demo-index]');
-        const mascotBtn = document.getElementById('heroMascotTrigger');
-        const mascotBubble = document.getElementById('heroMascotBubble');
 
         function renderSnippet(index, animateOutput = true) {
             const snippet = HERO_DEMO_SNIPPETS[index] || HERO_DEMO_SNIPPETS[0];
@@ -162,16 +152,6 @@
             });
         }
 
-        if (mascotBtn && mascotBubble) {
-            mascotBtn.addEventListener('click', () => {
-                mascotQuoteIndex = (mascotQuoteIndex + 1) % MASCOT_QUOTES.length;
-                mascotBubble.textContent = MASCOT_QUOTES[mascotQuoteIndex];
-                mascotBtn.classList.remove('mascot-bounce');
-                void mascotBtn.offsetWidth;
-                mascotBtn.classList.add('mascot-bounce');
-            });
-        }
-
         renderSnippet(activeSnippetIndex, false);
     }
 
@@ -221,19 +201,13 @@
             <div class="home-dashboard">
                 <!-- Приветственный интерактивный Hero-баннер -->
                 <div class="hero-banner">
-                    <div class="hero-bg-glow hero-bg-glow-1" aria-hidden="true"></div>
-                    <div class="hero-bg-glow hero-bg-glow-2" aria-hidden="true"></div>
-
                     <div class="hero-content">
-                        <div class="hero-badges-row">
-                            <span class="hero-badge"><i class="ci-Terminal"></i> Интерактивная платформа</span>
-                            <span class="hero-code-pill">&lt;/&gt; Python 3.11 • WebAssembly</span>
-                        </div>
+                        <span class="hero-badge"><i class="ci-Terminal"></i> &lt;/&gt; Образовательная среда Python</span>
                         <h1 class="hero-title">
                             Добро пожаловать в <span class="hero-title-accent">InfBook</span>${greetingName}!
                         </h1>
                         <p class="hero-description">
-                            Учись программировать на практике: конспекты, алгоритмические задачи, проверочные тесты и мгновенный запуск Python-кода прямо в браузере без установки.
+                            Изучай теорию, решай алгоритмические задачи, проходи тесты и запускай Python-код прямо в браузере без установки.
                         </p>
                         <div class="hero-actions">
                             <button type="button" class="btn-primary" data-goto-tab="textbook">
@@ -245,42 +219,10 @@
                                 <span>Перейти к практике</span>
                             </button>
                         </div>
-
-                        <!-- Интерактивный маскот-помощник Кодо-Книга -->
-                        <div class="hero-mascot-bar">
-                            <button type="button" class="mascot-avatar-btn" id="heroMascotTrigger" aria-label="Нажми на маскота InfBook" title="Нажми на меня!">
-                                <svg class="mascot-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <!-- Корпус монитора-книги -->
-                                    <rect x="10" y="12" width="60" height="46" rx="12" class="mascot-body-rect"/>
-                                    <rect x="16" y="18" width="48" height="34" rx="8" class="mascot-screen-rect"/>
-                                    <!-- Глаза и кодовый символ <> -->
-                                    <circle cx="30" cy="31" r="3.5" class="mascot-eye"/>
-                                    <circle cx="50" cy="31" r="3.5" class="mascot-eye"/>
-                                    <path d="M27 42L22 38.5L27 35" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M53 35L58 38.5L53 42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M35 42C37 44.5 43 44.5 45 42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-                                    <!-- Страницы книги снизу -->
-                                    <path d="M18 64C26 60 36 62 40 66C44 62 54 60 62 64" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-                                </svg>
-                                <span class="mascot-online-dot"></span>
-                            </button>
-                            <div class="mascot-speech">
-                                <div class="mascot-speech-header">
-                                    <span class="mascot-name">ИнфБот &lt;Book/&gt;</span>
-                                    <span class="mascot-hint">нажми на маскота</span>
-                                </div>
-                                <p class="mascot-bubble-text" id="heroMascotBubble">${escapeHtml(MASCOT_QUOTES[mascotQuoteIndex])}</p>
-                            </div>
-                        </div>
                     </div>
 
-                    <!-- Правая колонка: декоративный монитор + интерактивный мини-терминал и книга -->
+                    <!-- Правая колонка: лаконичный интерактивный мини-терминал -->
                     <div class="hero-visual">
-                        <!-- Парящие декоративные кодовые значки -->
-                        <span class="floating-code-badge badge-top-left" aria-hidden="true">&lt;/&gt;</span>
-                        <span class="floating-code-badge badge-top-right" aria-hidden="true">{ py }</span>
-                        <span class="floating-code-badge badge-bottom-left" aria-hidden="true"><i class="ci-Book"></i> def()</span>
-
                         <div class="hero-terminal-card">
                             <div class="terminal-window-bar">
                                 <div class="terminal-dots" aria-hidden="true">
@@ -303,8 +245,8 @@
 
                             <div class="terminal-output-area">
                                 <div class="terminal-output-label">
-                                    <span>&gt;&gt;&gt; Вывод консоли</span>
-                                    <span class="terminal-status-pill">Ready</span>
+                                    <span>&gt;&gt;&gt; Вывод</span>
+                                    <span class="terminal-status-pill">Python 3.11</span>
                                 </div>
                                 <pre id="heroDemoOutput" class="terminal-output-pre"></pre>
                             </div>
