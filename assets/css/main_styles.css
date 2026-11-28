@@ -164,7 +164,7 @@
     background-color: var(--accent-color);
     color: var(--text-third);
     border: none;
-    padding: 9px 18px;
+    padding: 10px 20px;
     border-radius: var(--radius);
     font-weight: 600;
     font-size: 14px;
@@ -189,7 +189,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 9px 18px;
+    padding: 10px 20px;
     background-color: var(--bg-surface);
     color: var(--text-primary);
     border: 1px solid var(--border-color);
@@ -269,60 +269,419 @@
     gap: 32px;
 }
 
-/* Hero-блок */
+/* Интерактивный Hero-блок */
 .hero-banner {
-    display: flex;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 28px;
-    padding: 32px 36px;
+    gap: 32px;
+    padding: 36px 38px;
     border-radius: var(--radius-lg);
     background: var(--bg-hero);
     border: 1px solid var(--border-color);
     box-shadow: var(--shadow-sm);
 }
 
+/* Декоративные фоновые свечения */
+.hero-bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(55px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-bg-glow-1 {
+    width: 240px;
+    height: 240px;
+    top: -80px;
+    right: -40px;
+    background: rgba(79, 70, 229, 0.18);
+}
+
+.hero-bg-glow-2 {
+    width: 200px;
+    height: 200px;
+    bottom: -70px;
+    left: 20%;
+    background: rgba(139, 92, 246, 0.14);
+}
+
 .hero-content {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    max-width: 680px;
+    gap: 14px;
+}
+
+.hero-badges-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 .hero-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    align-self: flex-start;
-    padding: 4px 12px;
+    padding: 5px 12px;
     border-radius: 100px;
     background-color: var(--accent-soft);
     color: var(--tag-color);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hero-code-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 100px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-family: 'Consolas', 'Monaco', monospace;
     font-size: 12px;
     font-weight: 600;
 }
 
 .hero-title {
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
     color: var(--text-primary);
     margin: 0;
 }
 
+.hero-title-accent {
+    color: var(--accent-color);
+}
+
 .hero-description {
-    font-size: 16px;
+    font-size: 15.5px;
     line-height: 1.6;
     color: var(--text-secondary);
-    max-width: 620px;
+    max-width: 580px;
 }
 
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 8px;
+    margin-top: 4px;
+}
+
+/* Интерактивный маскот Кодо-Книга (ИнфБот) */
+.hero-mascot-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 10px;
+    padding: 12px 16px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    max-width: 560px;
+}
+
+.mascot-avatar-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    background: var(--accent-soft);
+    color: var(--accent-color);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform var(--transition), border-color var(--transition), background-color var(--transition);
+    animation: floatSlow 4s ease-in-out infinite;
+}
+
+.mascot-avatar-btn:hover {
+    border-color: var(--accent-color);
+    transform: scale(1.06) rotate(-3deg);
+}
+
+.mascot-avatar-btn.mascot-bounce {
+    animation: mascotJump 0.45s ease;
+}
+
+.mascot-svg {
+    width: 48px;
+    height: 48px;
+}
+
+.mascot-body-rect {
+    fill: var(--bg-surface);
+    stroke: currentColor;
+    stroke-width: 3;
+}
+
+.mascot-screen-rect {
+    fill: var(--accent-soft);
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+.mascot-eye {
+    fill: currentColor;
+    animation: mascotBlink 4.5s infinite;
+    transform-origin: center;
+}
+
+.mascot-online-dot {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #22C55E;
+    border: 2px solid var(--bg-surface);
+}
+
+.mascot-speech {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    flex: 1;
+}
+
+.mascot-speech-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.mascot-name {
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'Consolas', 'Monaco', monospace;
+    color: var(--accent-color);
+}
+
+.mascot-hint {
+    font-size: 11px;
+    color: var(--placeholder-color);
+}
+
+.mascot-bubble-text {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+/* Правая часть Hero: интерактивный мини-терминал и парящие бейджи */
+.hero-visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.floating-code-badge {
+    position: absolute;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-color);
+    user-select: none;
+    pointer-events: none;
+}
+
+.badge-top-left {
+    top: -14px;
+    left: -12px;
+    animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+.badge-top-right {
+    top: -12px;
+    right: -10px;
+    animation: floatSlow 4.2s ease-in-out infinite 0.6s;
+}
+
+.badge-bottom-left {
+    bottom: -14px;
+    left: 12px;
+    animation: floatSlow 3.9s ease-in-out infinite 1.1s;
+}
+
+.hero-terminal-card {
+    width: 100%;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.terminal-window-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.terminal-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.terminal-dots .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.dot-red {
+    background-color: #EF4444;
+}
+
+.dot-yellow {
+    background-color: #F59E0B;
+}
+
+.dot-green {
+    background-color: #22C55E;
+}
+
+.terminal-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+}
+
+.demo-tab-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    white-space: nowrap;
+}
+
+.demo-tab-btn:hover {
+    color: var(--text-primary);
+    background-color: var(--menu-hover-color);
+}
+
+.demo-tab-btn.active {
+    background-color: var(--bg-surface);
+    border-color: var(--border-color);
+    color: var(--accent-color);
+}
+
+.terminal-run-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    border: none;
+    background-color: var(--accent-color);
+    color: var(--text-third);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color var(--transition), transform 0.1s ease;
+}
+
+.terminal-run-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+.terminal-run-btn.is-running {
+    transform: scale(0.95);
+}
+
+.terminal-code-area {
+    padding: 14px 16px;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.terminal-code-pre {
+    margin: 0;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-height: 96px;
+}
+
+.terminal-output-area {
+    padding: 12px 16px;
+    background-color: var(--bg-secondary);
+}
+
+.terminal-output-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.terminal-status-pill {
+    padding: 2px 8px;
+    border-radius: 100px;
+    background-color: var(--accent-soft);
+    color: var(--tag-color);
+    font-size: 10px;
+}
+
+.terminal-output-pre {
+    margin: 0;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--accent-color);
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-height: 52px;
 }
 
 /* Сводная статистика */
@@ -379,6 +738,86 @@
     font-size: 13px;
     color: var(--text-secondary);
     font-weight: 500;
+}
+
+/* Блок «Сильные стороны InfBook» */
+.section-tag-pill {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--tag-color);
+    background-color: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 100px;
+}
+
+.features-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.feature-highlight-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.feature-highlight-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-color);
+    box-shadow: var(--shadow-md);
+}
+
+.feature-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.feature-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background-color: var(--accent-soft);
+    color: var(--accent-color);
+    font-size: 22px;
+}
+
+.feature-code-tag {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.feature-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.feature-desc {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    margin: 0;
 }
 
 /* Разделы быстрого доступа */
@@ -533,6 +972,19 @@
         font-size: 15px;
     }
 
+    .hero-banner {
+        grid-template-columns: 1fr;
+        padding: 28px 24px;
+    }
+
+    .hero-mascot-bar {
+        max-width: 100%;
+    }
+
+    .features-showcase-grid {
+        grid-template-columns: 1fr;
+    }
+
     .stats-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -544,17 +996,20 @@
 
 @media (max-width: 768px) {
     .hero-banner {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 24px 20px;
+        padding: 22px 18px;
+        gap: 24px;
     }
 
     .hero-title {
-        font-size: 24px;
+        font-size: 25px;
     }
 
     .hero-description {
         font-size: 14px;
+    }
+
+    .floating-code-badge {
+        display: none;
     }
 
     .content h1 {
@@ -597,8 +1052,15 @@
     .hero-actions .btn-secondary {
         flex: 1;
     }
+
+    .terminal-window-bar {
+        flex-wrap: wrap;
+    }
 }
 
+/* ==========================================================================
+   Анимации для главной страницы и маскота
+   ========================================================================== */
 @keyframes dropdownSlide {
     from {
         opacity: 0;
@@ -607,5 +1069,38 @@
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@keyframes floatSlow {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes mascotBlink {
+    0%, 92%, 100% {
+        transform: scaleY(1);
+    }
+    95% {
+        transform: scaleY(0.15);
+    }
+}
+
+@keyframes mascotJump {
+    0% {
+        transform: scale(1) translateY(0);
+    }
+    40% {
+        transform: scale(1.12, 0.92) translateY(-8px) rotate(-6deg);
+    }
+    70% {
+        transform: scale(0.96, 1.05) translateY(2px) rotate(4deg);
+    }
+    100% {
+        transform: scale(1) translateY(0);
     }
 }

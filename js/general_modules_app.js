@@ -48,6 +48,133 @@
         return `${count} материалов`;
     }
 
+    // Демо-сниппеты для интерактивного мини-терминала на главной странице
+    const HERO_DEMO_SNIPPETS = [
+        {
+            id: 'welcome',
+            label: 'hello.py',
+            code: [
+                '# Интерактивная среда InfBook',
+                'skills = ["Python", "Алгоритмы", "Архитектура"]',
+                'for i, skill in enumerate(skills, 1):',
+                '    print(f"[{i}] Изучаем: {skill} -> Готово!")'
+            ].join('\n'),
+            output: '[1] Изучаем: Python -> Готово!\n[2] Изучаем: Алгоритмы -> Готово!\n[3] Изучаем: Архитектура -> Готово!'
+        },
+        {
+            id: 'algo',
+            label: 'fibonacci.py',
+            code: [
+                '# Быстрый расчёт чисел Фибоначчи',
+                'def fib(n):',
+                '    a, b = 0, 1',
+                '    for _ in range(n): a, b = b, a + b',
+                '    return a',
+                'print("F(10) =", fib(10))'
+            ].join('\n'),
+            output: 'F(10) = 55  # Выполнено за 0.001с в браузере!'
+        },
+        {
+            id: 'quiz',
+            label: 'progress.py',
+            code: [
+                '# Твой трекер прогресса',
+                'level = {"theory": 100, "practice": 95}',
+                'avg = sum(level.values()) / len(level)',
+                'print(f"Рейтинг готовности: {avg}%")'
+            ].join('\n'),
+            output: 'Рейтинг готовности: 97.5% — Отличный результат!'
+        }
+    ];
+
+    const MASCOT_QUOTES = [
+        'Совет дня: нажми Ctrl+Enter в редакторе карточки, чтобы мгновенно запустить Python-код!',
+        'Знаешь ли ты? Весь Python-код в InfBook выполняется прямо в браузере через WebAssembly!',
+        'Создавай свои карточки с тегами и собирай личную базу знаний по программированию.',
+        'Нажми на сердечко у любой карточки, чтобы закрепить её в Избранном на главной!'
+    ];
+
+    let activeSnippetIndex = 0;
+    let mascotQuoteIndex = 0;
+    let typingTimer = null;
+
+    /**
+     * Инициализация интерактива на главной странице (маскот + демо-терминал)
+     */
+    function initHomeInteractive() {
+        const codePre = document.getElementById('heroDemoCode');
+        const outputPre = document.getElementById('heroDemoOutput');
+        const runDemoBtn = document.getElementById('heroRunDemoBtn');
+        const tabBtns = document.querySelectorAll('[data-demo-index]');
+        const mascotBtn = document.getElementById('heroMascotTrigger');
+        const mascotBubble = document.getElementById('heroMascotBubble');
+
+        function renderSnippet(index, animateOutput = true) {
+            const snippet = HERO_DEMO_SNIPPETS[index] || HERO_DEMO_SNIPPETS[0];
+            activeSnippetIndex = index;
+
+            tabBtns.forEach(btn => {
+                btn.classList.toggle('active', Number(btn.dataset.demoIndex) === index);
+            });
+
+            if (codePre) {
+                codePre.textContent = snippet.code;
+            }
+
+            if (!outputPre) return;
+            if (typingTimer) {
+                clearInterval(typingTimer);
+                typingTimer = null;
+            }
+
+            if (!animateOutput) {
+                outputPre.textContent = snippet.output;
+                return;
+            }
+
+            outputPre.textContent = '';
+            const fullText = snippet.output;
+            let charIdx = 0;
+            typingTimer = setInterval(() => {
+                charIdx += 2;
+                outputPre.textContent = fullText.slice(0, charIdx);
+                if (charIdx >= fullText.length) {
+                    clearInterval(typingTimer);
+                    typingTimer = null;
+                }
+            }, 18);
+        }
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const idx = Number(btn.dataset.demoIndex);
+                if (!Number.isNaN(idx)) {
+                    renderSnippet(idx, true);
+                }
+            });
+        });
+
+        if (runDemoBtn) {
+            runDemoBtn.addEventListener('click', () => {
+                runDemoBtn.classList.add('is-running');
+                renderSnippet(activeSnippetIndex, true);
+                setTimeout(() => runDemoBtn.classList.remove('is-running'), 350);
+            });
+        }
+
+        if (mascotBtn && mascotBubble) {
+            mascotBtn.addEventListener('click', () => {
+                mascotQuoteIndex = (mascotQuoteIndex + 1) % MASCOT_QUOTES.length;
+                mascotBubble.textContent = MASCOT_QUOTES[mascotQuoteIndex];
+                mascotBtn.classList.remove('mascot-bounce');
+                void mascotBtn.offsetWidth;
+                mascotBtn.classList.add('mascot-bounce');
+            });
+        }
+
+        renderSnippet(activeSnippetIndex, false);
+    }
+
     /**
      * Отрисовка главного экрана (Dashboard)
      */
@@ -84,25 +211,103 @@
             `;
         }
 
+        const snippetTabsHtml = HERO_DEMO_SNIPPETS.map((s, idx) => `
+            <button type="button" class="demo-tab-btn ${idx === activeSnippetIndex ? 'active' : ''}" data-demo-index="${idx}">
+                ${escapeHtml(s.label)}
+            </button>
+        `).join('');
+
         contentArea.innerHTML = `
             <div class="home-dashboard">
-                <!-- Приветственный Hero-баннер -->
+                <!-- Приветственный интерактивный Hero-баннер -->
                 <div class="hero-banner">
+                    <div class="hero-bg-glow hero-bg-glow-1" aria-hidden="true"></div>
+                    <div class="hero-bg-glow hero-bg-glow-2" aria-hidden="true"></div>
+
                     <div class="hero-content">
-                        <span class="hero-badge"><i class="ci-Terminal"></i> Образовательная среда InfBook</span>
-                        <h1 class="hero-title">Добро пожаловать в InfBook${greetingName}!</h1>
+                        <div class="hero-badges-row">
+                            <span class="hero-badge"><i class="ci-Terminal"></i> Интерактивная платформа</span>
+                            <span class="hero-code-pill">&lt;/&gt; Python 3.11 • WebAssembly</span>
+                        </div>
+                        <h1 class="hero-title">
+                            Добро пожаловать в <span class="hero-title-accent">InfBook</span>${greetingName}!
+                        </h1>
                         <p class="hero-description">
-                            Изучайте теорию, решайте практические задачи, проходите интерактивные тесты и запускайте код на Python прямо в браузере.
+                            Учись программировать на практике: конспекты, алгоритмические задачи, проверочные тесты и мгновенный запуск Python-кода прямо в браузере без установки.
                         </p>
                         <div class="hero-actions">
                             <button type="button" class="btn-primary" data-goto-tab="textbook">
                                 <i class="ci-Book"></i>
-                                <span>Перейти к учебнику</span>
+                                <span>Открыть учебник</span>
                             </button>
                             <button type="button" class="btn-secondary" data-goto-tab="practice">
-                                <i class="ci-Notebook"></i>
-                                <span>Практика и код</span>
+                                <i class="ci-Play"></i>
+                                <span>Перейти к практике</span>
                             </button>
+                        </div>
+
+                        <!-- Интерактивный маскот-помощник Кодо-Книга -->
+                        <div class="hero-mascot-bar">
+                            <button type="button" class="mascot-avatar-btn" id="heroMascotTrigger" aria-label="Нажми на маскота InfBook" title="Нажми на меня!">
+                                <svg class="mascot-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Корпус монитора-книги -->
+                                    <rect x="10" y="12" width="60" height="46" rx="12" class="mascot-body-rect"/>
+                                    <rect x="16" y="18" width="48" height="34" rx="8" class="mascot-screen-rect"/>
+                                    <!-- Глаза и кодовый символ <> -->
+                                    <circle cx="30" cy="31" r="3.5" class="mascot-eye"/>
+                                    <circle cx="50" cy="31" r="3.5" class="mascot-eye"/>
+                                    <path d="M27 42L22 38.5L27 35" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M53 35L58 38.5L53 42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M35 42C37 44.5 43 44.5 45 42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                                    <!-- Страницы книги снизу -->
+                                    <path d="M18 64C26 60 36 62 40 66C44 62 54 60 62 64" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+                                <span class="mascot-online-dot"></span>
+                            </button>
+                            <div class="mascot-speech">
+                                <div class="mascot-speech-header">
+                                    <span class="mascot-name">ИнфБот &lt;Book/&gt;</span>
+                                    <span class="mascot-hint">нажми на маскота</span>
+                                </div>
+                                <p class="mascot-bubble-text" id="heroMascotBubble">${escapeHtml(MASCOT_QUOTES[mascotQuoteIndex])}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: декоративный монитор + интерактивный мини-терминал и книга -->
+                    <div class="hero-visual">
+                        <!-- Парящие декоративные кодовые значки -->
+                        <span class="floating-code-badge badge-top-left" aria-hidden="true">&lt;/&gt;</span>
+                        <span class="floating-code-badge badge-top-right" aria-hidden="true">{ py }</span>
+                        <span class="floating-code-badge badge-bottom-left" aria-hidden="true"><i class="ci-Book"></i> def()</span>
+
+                        <div class="hero-terminal-card">
+                            <div class="terminal-window-bar">
+                                <div class="terminal-dots" aria-hidden="true">
+                                    <span class="dot dot-red"></span>
+                                    <span class="dot dot-yellow"></span>
+                                    <span class="dot dot-green"></span>
+                                </div>
+                                <div class="terminal-tabs">
+                                    ${snippetTabsHtml}
+                                </div>
+                                <button type="button" class="terminal-run-btn" id="heroRunDemoBtn" title="Запустить демо-код">
+                                    <i class="ci-Play"></i>
+                                    <span>Run</span>
+                                </button>
+                            </div>
+
+                            <div class="terminal-code-area">
+                                <pre id="heroDemoCode" class="terminal-code-pre"></pre>
+                            </div>
+
+                            <div class="terminal-output-area">
+                                <div class="terminal-output-label">
+                                    <span>&gt;&gt;&gt; Вывод консоли</span>
+                                    <span class="terminal-status-pill">Ready</span>
+                                </div>
+                                <pre id="heroDemoOutput" class="terminal-output-pre"></pre>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -139,10 +344,47 @@
                     </div>
                 </div>
 
+                <!-- Сильные стороны проекта (Почему InfBook?) -->
+                <div class="dashboard-section">
+                    <div class="dashboard-section-header">
+                        <h2 class="dashboard-section-title">Сильные стороны InfBook</h2>
+                        <span class="section-tag-pill">&lt;features/&gt;</span>
+                    </div>
+                    <div class="features-showcase-grid">
+                        <div class="feature-highlight-card">
+                            <div class="feature-card-head">
+                                <span class="feature-icon-box"><i class="ci-Terminal"></i></span>
+                                <span class="feature-code-tag">Pyodide WASM</span>
+                            </div>
+                            <h3 class="feature-title">Python-код прямо в браузере</h3>
+                            <p class="feature-desc">Встроенный редактор с нумерацией строк и мгновенным выполнением Python 3 в каждой карточке без настройки окружения.</p>
+                        </div>
+
+                        <div class="feature-highlight-card">
+                            <div class="feature-card-head">
+                                <span class="feature-icon-box"><i class="ci-Book"></i></span>
+                                <span class="feature-code-tag">3-в-1</span>
+                            </div>
+                            <h3 class="feature-title">От теории к практике</h3>
+                            <p class="feature-desc">Единая система разделов «Учебник», «Практика» и «Тесты» позволяет сразу закреплять прочитанный материал на задачах.</p>
+                        </div>
+
+                        <div class="feature-highlight-card">
+                            <div class="feature-card-head">
+                                <span class="feature-icon-box"><i class="ci-Tag"></i></span>
+                                <span class="feature-code-tag">CRUD + Tags</span>
+                            </div>
+                            <h3 class="feature-title">Конструктор своих карточек</h3>
+                            <p class="feature-desc">Создавайте собственные учебные карточки, присваивайте до 5 тематических тегов и формируйте личную подборку в «Избранном».</p>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Быстрый переход по разделам -->
                 <div class="dashboard-section">
                     <div class="dashboard-section-header">
                         <h2 class="dashboard-section-title">Разделы платформы</h2>
+                        <span class="section-tag-pill">&lt;navigation/&gt;</span>
                     </div>
                     <div class="categories-grid">
                         <button type="button" class="category-card" data-goto-tab="textbook">
@@ -195,11 +437,14 @@
                 <div class="dashboard-section">
                     <div class="dashboard-section-header">
                         <h2 class="dashboard-section-title">Избранные материалы</h2>
+                        <span class="section-tag-pill">&lt;favorites/&gt;</span>
                     </div>
                     ${favoriteSectionHtml}
                 </div>
             </div>
         `;
+
+        initHomeInteractive();
     }
 
     /**
